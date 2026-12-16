@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Halo Cockpit" />
-  <meta name="theme-color" content="#020617" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M10 36h10l6-16 8 28 6-12h14' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M10 36h10l6-16 8 28 6-12h14' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M10 36h10l6-16 8 28 6-12h14' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M10 36h10l6-16 8 28 6-12h14' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +30,11 @@
             sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
           },
           colors: {
-            slate: { 950: '#020617' }
+            navy: {
+              950: '#0b1120',
+              900: '#111827',
+              800: '#1e293b'
+            }
           }
         }
       }
@@ -39,7 +43,7 @@
 
   <style>
     body {
-      background-color: #020617;
+      background-color: #0b1120;
       color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
@@ -48,33 +52,22 @@
     .pt-safe { padding-top: env(safe-area-inset-top); }
     .pb-safe { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #1e293b;
-      height: 6px;
-      border-radius: 9999px;
-      outline: none;
+    /* Toggle Switch */
+    .toggle-checkbox:checked {
+      right: 0;
+      border-color: #22d3ee;
     }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #22d3ee;
-      cursor: pointer;
-      border: 2px solid #0f172a;
-      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #0891b2;
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="min-h-screen bg-[#0b1120] text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
   <!-- ========================================================= -->
-  <!-- STICKY TOP HEADER (WITH ALWAYS-ON GEMINI COPY BUTTON)     -->
+  <!-- STICKY TOP HEADER                                         -->
   <!-- ========================================================= -->
-  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 pt-safe">
+  <header class="sticky top-0 z-30 bg-[#0b1120]/90 backdrop-blur-md border-b border-slate-800/80 pt-safe">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
       <!-- Brand & Status -->
       <div class="flex items-center gap-2 min-w-0">
@@ -95,7 +88,7 @@
         </div>
       </div>
 
-      <!-- Always-accessible One-Tap Gemini Copy + Refresh -->
+      <!-- Persistent One-Tap Gemini Copy + Refresh -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="copyGeminiBriefing()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-950/40 transition active:scale-95">
           <span>✨ Gemini分析コピー</span>
@@ -109,13 +102,13 @@
     </div>
 
     <!-- Desktop 5-Tab Navigation -->
-    <nav class="hidden md:block border-t border-slate-800/60 bg-slate-950/60">
+    <nav class="hidden md:block border-t border-slate-800/60 bg-[#0b1120]/70">
       <div class="max-w-5xl mx-auto px-4 flex items-center gap-1">
         <button data-tab="today" onclick="switchTab('today')" class="desktop-tab px-4 py-2.5 text-sm font-bold border-b-2 border-cyan-400 text-white transition">今日</button>
         <button data-tab="trends" onclick="switchTab('trends')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">トレンド</button>
         <button data-tab="halo" onclick="switchTab('halo')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">Halo</button>
         <button data-tab="log" onclick="switchTab('log')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">主観ログ</button>
-        <button data-tab="settings" onclick="switchTab('settings')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">設定＆API</button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="desktop-tab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">設定</button>
       </div>
     </nav>
   </header>
@@ -130,42 +123,17 @@
     <!-- ========================================================= -->
     <section id="tab-today" class="tab-panel space-y-4">
 
-      <!-- Venu 4 Sync Status Banner + Dedicated Gemini Briefing Card -->
-      <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/25 p-4 shadow-lg space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-extrabold text-emerald-300">✨ Gemini 専属コーチ連携</span>
-            <span id="badge-venu-full" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Venu 4 本日分 未同期
-            </span>
-          </div>
-          <span id="today-date-lbl" class="text-[11px] text-slate-400 tabular-nums">--</span>
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          分析用プロンプト＋Venu 4指標＋直近7日ライド＋主観ログ＋Canyon Halo進捗を一括コピーして、そのままGeminiへ貼り付けできます。
-        </p>
-        <div class="flex items-center gap-2">
-          <button onclick="copyGeminiBriefing()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">
-            ✨ Gemini分析コピー
-          </button>
-          <button onclick="openPreviewModal()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition active:scale-95">
-            プレビュー
-          </button>
-        </div>
-      </div>
-
-      <!-- GO / MODIFY / REST Verdict Card -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 shadow-xl space-y-3.5">
+      <!-- Overall Readiness Judgment Card -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5 shadow-xl space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="space-y-1">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">今日の強度判定</span>
-              <span id="verdict-source-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">--</span>
+              <span id="badge-venu-full" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Venu4 未同期</span>
+              <span id="today-date-lbl" class="text-[11px] text-slate-400 tabular-nums">--</span>
             </div>
-            <div class="flex items-center gap-3 flex-wrap">
-              <span id="verdict-pill" class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border">
-                判定中...
-              </span>
+            <div class="flex items-center gap-3 flex-wrap pt-1">
+              <span id="verdict-pill" class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border">判定中...</span>
               <div class="tabular-nums">
                 <span class="text-[10px] text-slate-400 block leading-none">統合スコア</span>
                 <span id="verdict-score" class="text-xl font-extrabold text-white">--</span><span class="text-xs text-slate-400">/100</span>
@@ -178,54 +146,10 @@
         <div id="verdict-factors" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
       </div>
 
-      <!-- 朝5秒クイック判定 (Collapsible Local Override) -->
-      <div class="rounded-2xl border border-amber-500/35 bg-slate-900/90 overflow-hidden">
-        <button onclick="toggleOverridePanel()" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/40 transition">
-          <div class="flex items-center gap-2.5">
-            <div class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 text-xs">⚡</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-xs sm:text-sm font-bold text-white">朝5秒クイック判定（一時オーバーライド）</h2>
-                <span id="pill-override-active" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">適用中</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Venu 4未同期の朝用・ローカル計算のみ（Intervals.icuは上書きしません）</p>
-            </div>
-          </div>
-          <svg id="chevron-override" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-
-        <div id="body-override" class="hidden px-4 pb-4 pt-2 border-t border-slate-800/80 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="text-slate-300">睡眠時間</span><strong id="ov-sleep-lbl" class="text-cyan-300 tabular-nums">6.8 h</strong></div>
-              <input type="range" id="ov-sleep" min="3.0" max="10.0" step="0.1" value="6.8" oninput="syncOverrideLabels()" class="w-full" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="text-slate-300">レディネス</span><strong id="ov-ready-lbl" class="text-cyan-300 tabular-nums">70 / 100</strong></div>
-              <input type="range" id="ov-ready" min="0" max="100" step="1" value="70" oninput="syncOverrideLabels()" class="w-full" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="text-slate-300">Body Battery Max</span><strong id="ov-bb-lbl" class="text-cyan-300 tabular-nums">85 / 100</strong></div>
-              <input type="range" id="ov-bb" min="20" max="100" step="1" value="85" oninput="syncOverrideLabels()" class="w-full" />
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="text-slate-300">夜間 HRV</span><strong id="ov-hrv-lbl" class="text-cyan-300 tabular-nums">72 ms</strong></div>
-              <input type="range" id="ov-hrv" min="35" max="120" step="1" value="72" oninput="syncOverrideLabels()" class="w-full" />
-            </div>
-          </div>
-          <div class="flex gap-2 pt-1">
-            <button onclick="applyOverride()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition active:scale-95">この値で一時判定</button>
-            <button onclick="clearOverride()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs border border-slate-700 transition">リセット</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Today's Recommended Zwift Bike + Weight & RED-S -->
+      <!-- Recommended Zwift Bike + Gemini Briefing Card -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Recommended Zwift Bike -->
-        <div class="rounded-2xl border border-cyan-500/30 bg-slate-900/90 p-4 space-y-3 flex flex-col justify-between">
+        <div class="rounded-2xl border border-cyan-500/30 bg-[#111827] p-4 space-y-3 flex flex-col justify-between">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">今日のおすすめ Zwift バイク</span>
@@ -242,84 +166,125 @@
           </div>
         </div>
 
-        <!-- Weight & RED-S Prevention Card -->
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">減量 &amp; RED-S 予防</span>
-            <span id="alert-refeed" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚡ 糖質リフィード推奨</span>
+        <!-- Gemini Briefing Card -->
+        <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-[#111827] via-[#111827] to-emerald-950/25 p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">✨ Gemini 専属コーチ連携</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">詳細解析対応</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-white">最新データ＋ライド解析を一括出力</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Venu 4指標・直近有効ライド（EF / VI / Pw:HR / TiZ / 推奨回復糖質）・主観ログ・Canyon Halo進捗をMarkdown形式で整形します。Strava制限行は自動除外されます。
+            </p>
           </div>
-          <div class="grid grid-cols-2 gap-2.5 tabular-nums">
-            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div class="text-[10px] text-slate-400">最新体重 / 7日平均</div>
-              <div class="text-lg font-extrabold text-white mt-0.5"><span id="w-latest">--</span><span class="text-xs font-normal text-slate-400"> kg</span></div>
-              <div class="text-[11px] text-cyan-400">7日平均: <strong id="w-avg7">--</strong> kg</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div class="text-[10px] text-slate-400">目標 62.0kg まで</div>
-              <div class="text-lg font-extrabold text-white mt-0.5"><span id="w-diff">--</span><span class="text-xs font-normal text-slate-400"> kg</span></div>
-              <div class="text-[11px] text-slate-400">週次: <strong id="w-rate" class="text-slate-200">--</strong></div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div class="text-[10px] text-slate-400">直近7日 合計消費</div>
-              <div class="text-lg font-extrabold text-amber-300 mt-0.5"><span id="w-kj7">--</span><span class="text-xs font-normal text-slate-400"> kJ</span></div>
-              <div class="text-[11px] text-slate-400">最大単日: <strong id="w-kj-max" class="text-slate-200">--</strong> kJ</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div class="text-[10px] text-slate-400">CTL / ATL / Form</div>
-              <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-form">--</span><span class="text-xs font-normal text-slate-400"> TSB</span></div>
-              <div class="text-[11px] text-slate-400">CTL <strong id="kpi-ctl" class="text-cyan-300">--</strong> / ATL <strong id="kpi-atl" class="text-violet-300">--</strong></div>
-            </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="copyGeminiBriefing()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">
+              ✨ ワンタップコピー
+            </button>
+            <button onclick="openPreviewModal()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition active:scale-95">
+              プレビューを見る
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venu 4 & Load KPI Grid -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Venu 4 &amp; トレーニング負荷 KPI</span>
+          <span id="kpi-ftp-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 tabular-nums">FTP 280W</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">CTL / ATL / Form</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-form">--</span> <span class="text-[10px] font-normal text-slate-400">TSB</span></div>
+            <div class="text-[11px] text-slate-400">CTL <strong id="kpi-ctl" class="text-cyan-300">--</strong> / ATL <strong id="kpi-atl" class="text-violet-300">--</strong></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">体重 / 7日平均</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-weight">--</span><span class="text-xs font-normal text-slate-400"> kg</span></div>
+            <div class="text-[11px] text-cyan-400">平均 <strong id="kpi-weight7">--</strong> / 残 <strong id="kpi-weight-diff" class="text-amber-300">--</strong></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">夜間 HRV / 7日平均</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-hrv">--</span><span class="text-xs font-normal text-slate-400"> ms</span></div>
+            <div class="text-[11px] text-slate-400">7日 <strong id="kpi-hrv7" class="text-emerald-300">--</strong> (<span id="kpi-hrv-base">59-74</span>)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">安静心拍 / 皮膚温偏差</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-rhr">--</span><span class="text-xs font-normal text-slate-400"> bpm</span></div>
+            <div class="text-[11px] text-slate-400">皮膚温: <strong id="kpi-temp" class="text-slate-200">--</strong></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">睡眠時間 / スコア</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-sleep">--</span></div>
+            <div class="text-[11px] text-slate-400">スコア: <strong id="kpi-sleep-score" class="text-violet-300">--</strong></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Body Battery</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-bb-max">--</span><span class="text-xs font-normal text-slate-400"> Max</span></div>
+            <div class="text-[11px] text-slate-400">Min: <strong id="kpi-bb-min" class="text-slate-200">--</strong></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">トレーニングレディネス</div>
+            <div class="text-lg font-extrabold text-white mt-0.5"><span id="kpi-ready">--</span><span class="text-xs font-normal text-slate-400"> /100</span></div>
+            <div class="text-[11px] text-slate-400">Garmin Venu 4</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div class="text-[10px] text-slate-400">直近7日 消費エネルギー</div>
+            <div class="text-lg font-extrabold text-amber-300 mt-0.5"><span id="kpi-kj7">--</span><span class="text-xs font-normal text-slate-400"> kJ</span></div>
+            <div class="text-[11px] text-slate-400">有効ライド集計</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: トレンド (Trends - 4 Chart.js Charts & Activities)  -->
+    <!-- TAB 2: トレンド & ライド詳細解析 (Trends)                  -->
     <!-- ========================================================= -->
     <section id="tab-trends" class="tab-panel hidden space-y-4">
+      <!-- 4 Chart.js Charts -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2">
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2">
           <h3 class="text-xs font-bold text-white">1. CTL / ATL / Form (TSB) 推移（28日）</h3>
           <div class="relative h-52 w-full"><canvas id="chart-ctl"></canvas></div>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2">
-          <h3 class="text-xs font-bold text-white">2. 夜間 HRV &amp; 7日平均 vs ベースライン（59–74 ms）</h3>
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2">
+          <h3 class="text-xs font-bold text-white">2. 夜間 HRV &amp; 7日平均 vs ベースライン</h3>
           <div class="relative h-52 w-full"><canvas id="chart-hrv"></canvas></div>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2">
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2">
           <h3 class="text-xs font-bold text-white">3. 睡眠時間 (h) &amp; Body Battery Max</h3>
           <div class="relative h-52 w-full"><canvas id="chart-sleep"></canvas></div>
         </div>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2">
+        <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2">
           <h3 class="text-xs font-bold text-white">4. 体重 &amp; 7日移動平均 (kg)</h3>
           <div class="relative h-52 w-full"><canvas id="chart-weight"></canvas></div>
         </div>
       </div>
 
-      <!-- Recent Activities List -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-white">直近のアクティビティ</h3>
-          <span class="text-[11px] text-slate-400">Strava API制限行は自動フラグ</span>
+      <!-- Recent Activities List (Enhanced with Strava Filter & Tap-to-Analyze) -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">直近のアクティビティ</h3>
+            <p class="text-[11px] text-slate-400">行をタップすると詳細解析（EF・VI・Pw:HR・TiZ・インターバル）が開きます</p>
+          </div>
+          <!-- Strava API Limit Filter Toggle -->
+          <div class="flex items-center gap-2 bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-xl">
+            <label for="toggle-hide-strava" class="text-[11px] font-semibold text-slate-300 cursor-pointer select-none">
+              Strava制限行を非表示
+            </label>
+            <div class="relative inline-block w-9 align-middle select-none">
+              <input type="checkbox" id="toggle-hide-strava" checked onchange="toggleStravaFilter()" class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-2 border-slate-600 appearance-none cursor-pointer transition-all duration-200 top-0.5 left-0.5 checked:left-4" />
+              <label for="toggle-hide-strava" class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-700 cursor-pointer transition-colors"></label>
+            </div>
+            <span id="strava-hidden-count" class="text-[10px] font-bold text-amber-300 tabular-nums">0件非表示中</span>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left tabular-nums">
-            <thead class="text-[11px] text-slate-400 border-b border-slate-800">
-              <tr>
-                <th class="py-2 pr-2">日付</th>
-                <th class="py-2 px-2">タイトル</th>
-                <th class="py-2 px-2 text-right">時間</th>
-                <th class="py-2 px-2 text-right">距離</th>
-                <th class="py-2 px-2 text-right">NP</th>
-                <th class="py-2 px-2 text-right">HR</th>
-                <th class="py-2 px-2 text-right">TSS</th>
-                <th class="py-2 pl-2 text-right">kJ</th>
-              </tr>
-            </thead>
-            <tbody id="table-activities" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
-          </table>
-        </div>
+
+        <div id="activities-list" class="divide-y divide-slate-800/80"></div>
       </div>
     </section>
 
@@ -327,15 +292,14 @@
     <!-- TAB 3: Halo (Canyon Halo Tracker)                          -->
     <!-- ========================================================= -->
     <section id="tab-halo" class="tab-panel hidden space-y-4">
-
       <!-- Summary Banner -->
-      <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 p-4 sm:p-5 space-y-3">
+      <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-[#111827] to-slate-950 p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Canyon Halo 3台同時育成</span>
             <div class="mt-0.5 flex items-baseline gap-2 flex-wrap">
               <span class="text-xs text-slate-400">実質残りDrops:</span>
-              <span id="halo-real-remain" class="text-2xl font-extrabold text-amber-300 tabular-nums">5,944,027</span>
+              <span id="halo-real-remain" class="text-2xl font-extrabold text-amber-300 tabular-nums">5,832,768</span>
               <span class="text-xs text-slate-400">Drops</span>
             </div>
           </div>
@@ -347,7 +311,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums">
           <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
             <div class="text-[10px] text-slate-400">所持 Drops</div>
-            <div id="halo-drops-cur" class="text-sm font-extrabold text-white mt-0.5">7,905,973</div>
+            <div id="halo-drops-cur" class="text-sm font-extrabold text-white mt-0.5">8,017,232</div>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
             <div class="text-[10px] text-slate-400">残り強化費合計</div>
@@ -355,11 +319,11 @@
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
             <div class="text-[10px] text-slate-400">3台アンロック残り</div>
-            <div id="halo-total-hours" class="text-sm font-extrabold text-cyan-300 mt-0.5">約 61.8 時間</div>
+            <div id="halo-total-hours" class="text-sm font-extrabold text-cyan-300 mt-0.5">約 60.2 時間</div>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
             <div class="text-[10px] text-slate-400">更新日</div>
-            <div id="halo-updated-date" class="text-sm font-extrabold text-slate-200 mt-0.5">2026-12-14</div>
+            <div id="halo-updated-date" class="text-sm font-extrabold text-slate-200 mt-0.5">2026-12-15</div>
           </div>
         </div>
       </div>
@@ -367,8 +331,8 @@
       <!-- 3 Bike Cards -->
       <div id="halo-bikes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
 
-      <!-- 2-Way Fast Update -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-3">
+      <!-- 2-Way Progress Update -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-white">進捗アップデート（2-Way）</h3>
           <div class="inline-flex rounded-xl bg-slate-950 border border-slate-800 p-1">
@@ -380,17 +344,17 @@
         <!-- Mode A: Bulk Paste -->
         <div id="panel-hm-paste" class="space-y-2.5">
           <textarea id="halo-paste-input" rows="5" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-400" placeholder="【Canyon Halo進捗】
-①Lux (3/5) 470/2,600m
+①Lux (3/5) 1,517/2,600m
 ②Speedmax CFR (1/5) 241/420分
-③Aeroad 2024 (2/5) 121/320km
-Drops：7,905,973/10,000,000"></textarea>
+③Aeroad 2024 (2/5) 134/320km
+Drops：8,017,232/10,000,000"></textarea>
           <div class="flex gap-2">
             <button onclick="parseHaloLog()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">ログを解析して更新</button>
             <button onclick="fillHaloTemplate()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs border border-slate-700">現在値を貼付</button>
           </div>
         </div>
 
-        <!-- Mode B: Direct Form -->
+        <!-- Mode B: Direct Input -->
         <div id="panel-hm-form" class="hidden space-y-3">
           <div>
             <label class="text-xs text-slate-400 block mb-1">現在所持 Drops</label>
@@ -423,8 +387,8 @@ Drops：7,905,973/10,000,000"></textarea>
         </div>
       </div>
 
-      <!-- ETA Simulator -->
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2.5">
+      <!-- 3-Bike Unlock ETA Simulator -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2.5">
         <h3 class="text-sm font-bold text-white">3台アンロック到達予定シミュレーター</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left tabular-nums">
@@ -442,23 +406,19 @@ Drops：7,905,973/10,000,000"></textarea>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: 主観ログ (Subjective Log - Safe PUT)                -->
+    <!-- TAB 4: 主観ログ (Subjective Log)                           -->
     <!-- ========================================================= -->
     <section id="tab-log" class="tab-panel hidden space-y-4">
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-4">
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-white">主観コンディションログ</h2>
-            <p class="text-[11px] text-slate-400">Intervals.icu へ安全に書き戻し（Garmin項目には一切触れません）</p>
+            <p class="text-[11px] text-slate-400">端末へ保存され、Gemini分析ブリーフィングに自動反映されます</p>
           </div>
-          <input type="date" id="ci-date" onchange="loadCheckinDate()" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white tabular-nums" />
+          <input type="date" id="ci-date" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white tabular-nums" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="space-y-1">
-            <label class="text-xs font-bold text-slate-300">体重 (kg)</label>
-            <input type="number" id="ci-weight" step="0.1" min="40" max="120" placeholder="68.5" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-extrabold text-white tabular-nums focus:outline-none focus:border-cyan-400" />
-          </div>
           <div class="space-y-1">
             <label class="text-xs font-bold text-slate-300">脚の疲労感（1: 軽快 〜 5: 強い張り）</label>
             <div class="grid grid-cols-5 gap-1.5" data-ci-group="soreness">
@@ -469,7 +429,7 @@ Drops：7,905,973/10,000,000"></textarea>
               <button type="button" onclick="setCiRating('soreness',5)" class="ci-btn py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold">5</button>
             </div>
           </div>
-          <div class="space-y-1 sm:col-span-2">
+          <div class="space-y-1">
             <label class="text-xs font-bold text-slate-300">立ち仕事・業務負荷（1: 余裕 〜 5: 高負荷）</label>
             <div class="grid grid-cols-5 gap-1.5" data-ci-group="fatigue">
               <button type="button" onclick="setCiRating('fatigue',1)" class="ci-btn py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-xs font-bold">1</button>
@@ -480,25 +440,31 @@ Drops：7,905,973/10,000,000"></textarea>
             </div>
           </div>
           <div class="space-y-1 sm:col-span-2">
-            <label class="text-xs font-bold text-slate-300">メモ（体調・飲酒・仕事など）</label>
-            <textarea id="ci-comments" rows="3" placeholder="例: 立ち仕事多め。今夜は早めに就寝。" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
+            <label class="text-xs font-bold text-slate-300">メモ（体調・飲酒・仕事・睡眠など）</label>
+            <textarea id="ci-comments" rows="3" placeholder="例: 立ち仕事多め。今夜は7時間以上寝る。" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
           </div>
         </div>
 
-        <button onclick="submitCheckin()" id="btn-ci-submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition active:scale-[0.99]">
+        <button onclick="submitCheckin()" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition active:scale-[0.99]">
           主観ログを保存する
         </button>
+      </div>
+
+      <!-- Recent Subjective Logs -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2.5">
+        <h3 class="text-sm font-bold text-white">最近の主観ログ</h3>
+        <div id="subj-history-list" class="space-y-2"></div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 5: 設定＆API (Settings & API)                          -->
+    <!-- TAB 5: 設定 (Settings)                                     -->
     <!-- ========================================================= -->
     <section id="tab-settings" class="tab-panel hidden space-y-4">
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-4">
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 sm:p-5 space-y-4">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Intervals.icu API 設定</h2>
-          <p class="text-xs text-slate-400 mt-0.5">APIキーはこの端末の <code class="text-cyan-300">localStorage</code> のみに保存されます（HTML内には一切保存しません）</p>
+          <h2 class="text-sm sm:text-base font-bold text-white">Intervals.icu API &amp; アスリート設定</h2>
+          <p class="text-xs text-slate-400 mt-0.5">APIキーはこの端末の <code class="text-cyan-300">localStorage</code> のみに保存されます</p>
         </div>
 
         <div class="space-y-3">
@@ -510,23 +476,39 @@ Drops：7,905,973/10,000,000"></textarea>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300">設定 FTP (W)</label>
+              <input type="number" id="set-ftp" min="100" max="500" value="280" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white tabular-nums focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300">目標体重 (kg)</label>
+              <input type="number" id="set-goal-weight" step="0.1" min="40" max="100" value="62.0" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white tabular-nums focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="saveSettingsAndFetch()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">
               設定を保存して直近28日分を取得
             </button>
             <button onclick="switchToDemoMode()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
-              デモデータに戻す
+              デモモードに切替
             </button>
           </div>
           <div id="api-msg-box" class="hidden p-3 rounded-xl text-xs"></div>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2.5">
-        <h3 class="text-sm font-bold text-white">Canyon Halo データ管理</h3>
-        <button onclick="resetHaloToPreset()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-xs transition">
-          Halo進捗を 2026-12-14 初期値に戻す
-        </button>
+      <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2.5">
+        <h3 class="text-sm font-bold text-white">データ管理</h3>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="resetHaloToPreset()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-xs transition">
+            Halo進捗を 2026-12-15 初期値に戻す
+          </button>
+          <button onclick="clearLocalCache()" class="px-4 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800 text-rose-300 font-bold text-xs transition">
+            ローカルキャッシュを初期化
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -534,7 +516,7 @@ Drops：7,905,973/10,000,000"></textarea>
   <!-- ========================================================= -->
   <!-- MOBILE BOTTOM NAVIGATION BAR (5 TABS)                     -->
   <!-- ========================================================= -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 bottom-nav-safe">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b1120]/95 backdrop-blur-md border-t border-slate-800 bottom-nav-safe">
     <div class="grid grid-cols-5 h-16">
       <button data-tab="today" onclick="switchTab('today')" class="mobile-tab flex flex-col items-center justify-center gap-1 text-cyan-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4" /></svg>
@@ -560,10 +542,147 @@ Drops：7,905,973/10,000,000"></textarea>
   </nav>
 
   <!-- ========================================================= -->
+  <!-- RIDE DETAIL ANALYSIS MODAL                                -->
+  <!-- ========================================================= -->
+  <div id="ride-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-2xl bg-[#111827] border-t sm:border border-slate-700 rounded-t-3xl sm:rounded-2xl max-h-[90vh] flex flex-col shadow-2xl">
+      <!-- Modal Header -->
+      <div class="px-4 py-3.5 border-b border-slate-800 flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="rm-date" class="text-[11px] font-bold text-slate-400 tabular-nums">--</span>
+            <span id="rm-source" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">--</span>
+          </div>
+          <h3 id="rm-title" class="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">--</h3>
+        </div>
+        <button onclick="closeRideModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs shrink-0">✕ 閉じる</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 overflow-y-auto flex-1 space-y-4">
+        <!-- Auto Evaluation Banner -->
+        <div id="rm-eval-banner" class="p-3.5 rounded-xl border space-y-1">
+          <div id="rm-eval-title" class="text-xs sm:text-sm font-extrabold">--</div>
+          <p id="rm-eval-desc" class="text-xs leading-relaxed opacity-90">--</p>
+        </div>
+
+        <!-- Advanced Telemetry Grid (EF, VI, Pw:HR, IF) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-[10px] text-slate-400">EF (有酸素効率)</div>
+            <div id="rm-ef" class="text-lg font-extrabold text-cyan-300 mt-0.5">--</div>
+            <div class="text-[10px] text-slate-500">NP ÷ Avg HR</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-[10px] text-slate-400">VI (ペーシング)</div>
+            <div id="rm-vi" class="text-lg font-extrabold text-white mt-0.5">--</div>
+            <div id="rm-vi-tag" class="text-[10px] font-bold text-slate-400 truncate">--</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Pw:HR (デカップリング)</div>
+            <div id="rm-pwhr" class="text-lg font-extrabold text-white mt-0.5">--</div>
+            <div id="rm-pwhr-tag" class="text-[10px] font-bold text-slate-400 truncate">--</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="text-[10px] text-slate-400">IF (強度係数)</div>
+            <div id="rm-if" class="text-lg font-extrabold text-amber-300 mt-0.5">--</div>
+            <div id="rm-tss-mini" class="text-[10px] text-slate-400">TSS --</div>
+          </div>
+        </div>
+
+        <!-- Core Telemetry Grid -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs tabular-nums">
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[10px] text-slate-400">時間</div>
+            <div id="rm-dur" class="font-bold text-white mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[10px] text-slate-400">距離</div>
+            <div id="rm-dist" class="font-bold text-white mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[10px] text-slate-400">獲得標高</div>
+            <div id="rm-elev" class="font-bold text-white mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[10px] text-slate-400">NP / AvgW</div>
+            <div id="rm-pwr" class="font-bold text-white mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[10px] text-slate-400">Avg / Max HR</div>
+            <div id="rm-hr" class="font-bold text-white mt-0.5">--</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80">
+            <div class="text-[10px] text-slate-400">ケイデンス</div>
+            <div id="rm-cad" class="font-bold text-white mt-0.5">--</div>
+          </div>
+        </div>
+
+        <!-- Energy & Weight-Loss Recovery Card -->
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-300">⚡ エネルギー &amp; 減量期リカバリー目安</span>
+            <span id="rm-kj" class="text-sm font-extrabold text-white tabular-nums">-- kJ</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs tabular-nums">
+            <div class="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
+              <div class="text-[10px] text-slate-400">推定糖質消費</div>
+              <div id="rm-carb-burn" class="font-bold text-slate-100 mt-0.5">-- g</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-950/60 border border-slate-800/80">
+              <div class="text-[10px] text-slate-400">推奨回復糖質（RED-S予防）</div>
+              <div id="rm-carb-rec" class="font-bold text-emerald-300 mt-0.5">-- g</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Power Time in Zones (TiZ) -->
+        <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">パワーゾーン滞在時間 (TiZ Z1–Z7)</span>
+            <span id="rm-tiz-note" class="text-[10px] text-slate-400">Intervals.icu</span>
+          </div>
+          <div id="rm-tiz-bars" class="space-y-1.5 text-xs tabular-nums"></div>
+        </div>
+
+        <!-- Interval Breakdown Table -->
+        <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">インターバル区間内訳</span>
+            <span id="rm-int-status" class="text-[10px] text-slate-400">--</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] text-left tabular-nums">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="py-1.5 pr-2">区間</th>
+                  <th class="py-1.5 px-1.5 text-right">時間</th>
+                  <th class="py-1.5 px-1.5 text-right">Avg W</th>
+                  <th class="py-1.5 px-1.5 text-right">W/kg</th>
+                  <th class="py-1.5 px-1.5 text-right">Avg HR</th>
+                  <th class="py-1.5 pl-1.5 text-right">Cad</th>
+                </tr>
+              </thead>
+              <tbody id="rm-int-tbody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-800 flex gap-2 bottom-nav-safe">
+        <button onclick="copySingleRideReport()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">
+          ✨ このライドの解析データをコピー
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- GEMINI BRIEFING PREVIEW MODAL                             -->
   <!-- ========================================================= -->
   <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full sm:max-w-2xl bg-slate-900 border-t sm:border border-slate-700 rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col shadow-2xl">
+    <div class="w-full sm:max-w-2xl bg-[#111827] border-t sm:border border-slate-700 rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col shadow-2xl">
       <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-white">✨ Gemini分析ブリーフィング プレビュー</h3>
         <button onclick="closePreviewModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs">✕ 閉じる</button>
@@ -588,17 +707,20 @@ Drops：7,905,973/10,000,000"></textarea>
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS & INITIAL STATE
+    // 1. CONSTANTS, PRESETS & STATE
     // =========================================================================
     const STORE_KEYS = {
-      API_MODE: 'chc_v3_api_mode',
-      API_KEY: 'chc_v3_api_key',
-      OVERRIDE: 'chc_v3_override',
-      HALO: 'chc_v3_halo',
-      SUBJ: 'chc_v3_subjective'
+      API_MODE: 'chc_v4_api_mode',
+      API_KEY: 'chc_v4_api_key',
+      FTP: 'chc_v4_ftp',
+      GOAL_W: 'chc_v4_goal_weight',
+      HIDE_STRAVA: 'chc_v4_hide_strava',
+      HALO: 'chc_v4_halo',
+      SUBJ_LIST: 'chc_v4_subj_list'
     };
 
-    const TARGET_WEIGHT = 62.0;
+    const ZONE_COLORS = ['#64748b', '#38bdf8', '#10b981', '#eab308', '#f97316', '#ef4444', '#a855f7'];
+    const ZONE_NAMES = ['Z1 回復', 'Z2 有酸素', 'Z3 テンポ', 'Z4 閾値', 'Z5 VO2Max', 'Z6 無酸素', 'Z7 神経筋'];
 
     const BIKE_SPECS = {
       lux: {
@@ -623,13 +745,13 @@ Drops：7,905,973/10,000,000"></textarea>
 
     function getPresetHalo() {
       return {
-        updatedDate: '2026-12-14',
+        updatedDate: '2026-12-15',
         targetDrops: 10000000,
-        drops: 7905973,
+        drops: 8017232,
         bikes: {
-          lux: { stage: 3, progress: 470 },     // 470 / 2,600 m -> remain 5,080 m, cost 450,000
+          lux: { stage: 3, progress: 1517 },    // 1,517 / 2,600 m -> remain 4,033 m, cost 450,000
           cfr: { stage: 1, progress: 241 },     // 241 / 420 min -> remain 1,799 min, cost 1,800,000
-          aeroad: { stage: 2, progress: 121 }   // 121 / 320 km  -> remain 1,019 km, cost 1,600,000
+          aeroad: { stage: 2, progress: 134 }   // 134 / 320 km -> remain 1,006 km, cost 1,600,000
         }
       };
     }
@@ -637,14 +759,15 @@ Drops：7,905,973/10,000,000"></textarea>
     const state = {
       apiMode: localStorage.getItem(STORE_KEYS.API_MODE) || 'demo',
       apiKey: localStorage.getItem(STORE_KEYS.API_KEY) || '',
+      ftp: parseInt(localStorage.getItem(STORE_KEYS.FTP) || '280', 10) || 280,
+      goalWeight: parseFloat(localStorage.getItem(STORE_KEYS.GOAL_W) || '62.0') || 62.0,
+      hideStrava: localStorage.getItem(STORE_KEYS.HIDE_STRAVA) !== 'false',
       wellness: [],
       activities: [],
-      override: null,
-      overrideOpen: false,
+      selectedActivity: null,
+      selectedIntervals: [],
       ciRatings: { soreness: 2, fatigue: 2 },
-      subjectiveLog: JSON.parse(localStorage.getItem(STORE_KEYS.SUBJ) || 'null') || {
-        date: '2026-12-14', weight: 68.5, soreness: 2, fatigue: 2, comments: '朝CFRで5本消化。脚の張り軽め。'
-      },
+      subjList: loadSubjList(),
       halo: loadHalo(),
       charts: {}
     };
@@ -656,9 +779,16 @@ Drops：7,905,973/10,000,000"></textarea>
       } catch (_) {}
       return getPresetHalo();
     }
-    function saveHalo() {
-      localStorage.setItem(STORE_KEYS.HALO, JSON.stringify(state.halo));
+    function saveHalo() { localStorage.setItem(STORE_KEYS.HALO, JSON.stringify(state.halo)); }
+
+    function loadSubjList() {
+      try {
+        const raw = localStorage.getItem(STORE_KEYS.SUBJ_LIST);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return [{ date: '2026-12-15', soreness: 2, fatigue: 2, comments: '朝AlpeでLux消化。睡眠やや短めのため今夜は早寝予定。' }];
     }
+    function saveSubjList() { localStorage.setItem(STORE_KEYS.SUBJ_LIST, JSON.stringify(state.subjList)); }
 
     // =========================================================================
     // 2. DATE & FORMAT HELPERS
@@ -667,7 +797,7 @@ Drops：7,905,973/10,000,000"></textarea>
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
     function getTodayISO() {
-      return state.apiMode === 'demo' ? '2026-12-14' : formatDateISO(new Date());
+      return state.apiMode === 'demo' ? '2026-12-15' : formatDateISO(new Date());
     }
     function addDaysISO(iso, delta) {
       const [y, m, d] = iso.split('-').map(Number);
@@ -683,53 +813,119 @@ Drops：7,905,973/10,000,000"></textarea>
       const m = Math.round((hours - h) * 60);
       return `${h}h${String(m).padStart(2, '0')}m`;
     }
+    function fmtSecMin(secs) {
+      if (secs == null || isNaN(secs)) return '--';
+      const m = Math.floor(secs / 60);
+      const s = Math.round(secs % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
 
     // =========================================================================
-    // 3. DEMO DATASET (28 DAYS ENDING 2026-12-14)
+    // 3. DEMO DATASET (28 DAYS ENDING 2026-12-15)
     // =========================================================================
     function generateDemoData() {
-      const endISO = '2026-12-14';
+      const endISO = '2026-12-15';
       const wellness = [];
       for (let i = 0; i < 28; i++) {
         const dt = addDaysISO(endISO, i - 27);
-        const isToday = i === 27;
-        const ctl = +(78.0 + i * 0.42 + Math.sin(i / 3) * 0.8).toFixed(1);
-        const atl = +(80.0 + i * 0.72 + Math.cos(i / 2) * 5.0).toFixed(1);
-        const hrv = isToday ? null : Math.round(68 + Math.sin(i / 2.5) * 5);
-        const sleepH = isToday ? null : (i === 22 ? 3.0 : (i === 23 ? 5.4 : +(6.4 + Math.sin(i) * 0.6).toFixed(2)));
-        const sleepScore = isToday ? null : (i === 22 ? 51 : (i === 23 ? 72 : Math.round(76 + Math.sin(i) * 8)));
-        const bbMax = isToday ? null : (i === 22 ? 64 : (i === 23 ? 74 : Math.round(84 + Math.sin(i) * 8)));
-        const bbMin = isToday ? null : Math.round(22 + Math.cos(i) * 5);
-        const ready = isToday ? null : (i === 22 ? 27 : (i === 23 ? 52 : Math.round(72 + Math.sin(i) * 10)));
-        const temp = isToday ? null : +(Math.sin(i / 4) * 0.1).toFixed(2);
-        const weight = +(69.6 - i * 0.04 + Math.sin(i) * 0.1).toFixed(1);
+        const isLast = i === 27;
+        const ctl = isLast ? 86.9 : +(78.0 + i * 0.34 + Math.sin(i / 3) * 0.7).toFixed(1);
+        const atl = isLast ? 92.4 : +(80.0 + i * 0.48 + Math.cos(i / 2) * 4.5).toFixed(1);
+        const hrv = isLast ? 66 : Math.round(69 + Math.sin(i / 2.5) * 4);
+        const sleepH = isLast ? 5.82 : +(6.6 + Math.sin(i) * 0.5).toFixed(2);
+        const sleepScore = isLast ? 73 : Math.round(78 + Math.sin(i) * 7);
+        const bbMax = isLast ? 85 : Math.round(84 + Math.sin(i) * 7);
+        const bbMin = isLast ? 40 : Math.round(25 + Math.cos(i) * 6);
+        const ready = isLast ? 64 : Math.round(72 + Math.sin(i) * 10);
+        const temp = isLast ? 0.0 : +(Math.sin(i / 4) * 0.1).toFixed(2);
+        const weight = isLast ? 69.2 : +(69.7 - i * 0.025 + Math.sin(i) * 0.15).toFixed(1);
 
         wellness.push({
           id: dt, ctl, atl, weight,
-          restingHR: isToday ? null : 43,
+          restingHR: isLast ? 42 : 43,
           hrv,
-          GarminHRV7DayAvg: isToday ? null : 70.4,
+          GarminHRV7DayAvg: isLast ? 68.7 : 70.2,
           GarminHRVBaselineLow: 59,
           GarminHRVBaselineHigh: 74,
-          sleepSecs: sleepH != null ? Math.round(sleepH * 3600) : null,
+          sleepSecs: Math.round(sleepH * 3600),
           sleepScore,
           GarminTrainingReadiness: ready,
           BodyBatteryMax: bbMax,
           BodyBatteryMin: bbMin,
-          GarminSkinTempDeviationC: temp,
-          soreness: isToday ? 2 : 2,
-          fatigue: isToday ? 2 : 2,
-          comments: isToday ? '朝CFRで5本消化。脚の張り軽め。' : ''
+          GarminSkinTempDeviationC: temp
         });
       }
 
       const activities = [
-        { start_date_local: '2026-12-14T05:13:00', name: 'Zwift - CFR クリスマスイベント＆バッジ (5本計)', source: 'ZWIFT', moving_time: 7620, distance: 74000, total_elevation_gain: 620, icu_weighted_avg_watts: 186, average_heartrate: 114, icu_training_load: 87, icu_joules: 1320000 },
-        { start_date_local: '2026-12-13T08:10:00', name: 'リカバリー実走', source: 'WAHOO', moving_time: 2100, distance: 13300, total_elevation_gain: 85, icu_weighted_avg_watts: 135, average_heartrate: 98, icu_training_load: 18, icu_joules: 260000 },
-        { start_date_local: '2026-12-12T06:30:00', name: 'Zwift - ペーサー＆ブラックリーグ (2本計)', source: 'ZWIFT', moving_time: 10800, distance: 116800, total_elevation_gain: 1120, icu_weighted_avg_watts: 214, average_heartrate: 132, icu_training_load: 156, icu_joules: 2180000 },
-        { start_date_local: '2026-12-10T05:15:00', name: 'Zwift - クラブワンピース 成る活 ガチ (90km)', source: 'ZWIFT', moving_time: 8640, distance: 90000, total_elevation_gain: 740, icu_weighted_avg_watts: 174, average_heartrate: 107, icu_training_load: 93, icu_joules: 1480000 },
-        { start_date_local: '2026-12-09T04:48:00', name: 'Zwift - Big Flat 8 ジャック追走', source: 'ZWIFT', moving_time: 12008, distance: 132290, total_elevation_gain: 890, icu_weighted_avg_watts: 195, average_heartrate: 117, icu_training_load: 162, icu_joules: 2150000 },
-        { start_date_local: '2026-12-08T05:15:00', name: 'Zwift - 2x15 FTP Intervals', source: 'ZWIFT', moving_time: 4200, distance: 41200, total_elevation_gain: 510, icu_weighted_avg_watts: 238, average_heartrate: 139, icu_training_load: 82, icu_joules: 910000 }
+        {
+          id: 'demo_1',
+          start_date_local: '2026-12-15T05:10:00',
+          name: 'クラブワンピース 成る活 ガチ (Alpe 2x15 FTP)',
+          source: 'ZWIFT',
+          moving_time: 5220,
+          distance: 30200,
+          total_elevation_gain: 1049,
+          icu_weighted_avg_watts: 214,
+          icu_average_watts: 205,
+          average_heartrate: 121,
+          max_heartrate: 158,
+          icu_intensity: 76.4,
+          icu_training_load: 85,
+          icu_joules: 960000,
+          decoupling: 3.2,
+          average_cadence: 86,
+          icu_zone_times: [
+            { id: 'Z1', secs: 840 }, { id: 'Z2', secs: 1620 }, { id: 'Z3', secs: 900 },
+            { id: 'Z4', secs: 1680 }, { id: 'Z5', secs: 180 }, { id: 'Z6', secs: 0 }, { id: 'Z7', secs: 0 }
+          ]
+        },
+        { id: 'demo_strava_1', start_date_local: '2026-12-14T06:00:00', name: null, source: 'STRAVA', moving_time: null },
+        { id: 'demo_strava_2', start_date_local: '2026-12-14T05:13:00', name: '', source: 'STRAVA', moving_time: 0 },
+        {
+          id: 'demo_2',
+          start_date_local: '2026-12-13T08:10:00',
+          name: 'クラブワンピース 成る活 グラベル',
+          source: 'WAHOO',
+          moving_time: 3360,
+          distance: 13300,
+          total_elevation_gain: 90,
+          icu_weighted_avg_watts: 152,
+          icu_average_watts: 141,
+          average_heartrate: 108,
+          max_heartrate: 132,
+          icu_intensity: 54.3,
+          icu_training_load: 28,
+          icu_joules: 470000,
+          decoupling: 1.8,
+          average_cadence: 78,
+          icu_zone_times: [
+            { id: 'Z1', secs: 1800 }, { id: 'Z2', secs: 1320 }, { id: 'Z3', secs: 240 },
+            { id: 'Z4', secs: 0 }, { id: 'Z5', secs: 0 }, { id: 'Z6', secs: 0 }, { id: 'Z7', secs: 0 }
+          ]
+        },
+        {
+          id: 'demo_3',
+          start_date_local: '2026-12-12T06:30:00',
+          name: 'Zwift - ロボペーサー Coco (Aeroad 距離稼ぎ)',
+          source: 'ZWIFT',
+          moving_time: 7200,
+          distance: 84500,
+          total_elevation_gain: 420,
+          icu_weighted_avg_watts: 196,
+          icu_average_watts: 191,
+          average_heartrate: 118,
+          max_heartrate: 142,
+          icu_intensity: 70.0,
+          icu_training_load: 98,
+          icu_joules: 1375000,
+          decoupling: 5.8,
+          average_cadence: 89,
+          icu_zone_times: [
+            { id: 'Z1', secs: 600 }, { id: 'Z2', secs: 4800 }, { id: 'Z3', secs: 1500 },
+            { id: 'Z4', secs: 300 }, { id: 'Z5', secs: 0 }, { id: 'Z6', secs: 0 }, { id: 'Z7', secs: 0 }
+          ]
+        },
+        { id: 'demo_strava_3', start_date_local: '2026-12-11T05:30:00', name: null, source: 'STRAVA', moving_time: null }
       ];
       return { wellness, activities };
     }
@@ -755,10 +951,7 @@ Drops：7,905,973/10,000,000"></textarea>
         readiness: w.GarminTrainingReadiness ?? w.readiness ?? null,
         bbMax: w.BodyBatteryMax ?? w.GarminBodyBatteryMax ?? null,
         bbMin: w.BodyBatteryMin ?? w.GarminBodyBatteryMin ?? null,
-        skinTemp: w.GarminSkinTempDeviationC ?? null,
-        soreness: w.soreness ?? null,
-        fatigue: w.fatigue ?? null,
-        comments: w.comments ?? ''
+        skinTemp: w.GarminSkinTempDeviationC ?? null
       };
     }
 
@@ -766,6 +959,10 @@ Drops：7,905,973/10,000,000"></textarea>
       if (!w) return false;
       const e = extractW(w);
       return (e.hrv != null || e.sleepH != null || e.readiness != null || e.bbMax != null);
+    }
+
+    function isStravaRestricted(a) {
+      return a && a.source === 'STRAVA' && (!a.name || !a.moving_time);
     }
 
     function getAuthHeader() {
@@ -791,41 +988,53 @@ Drops：7,905,973/10,000,000"></textarea>
       return { wellness, activities };
     }
 
+    async function fetchActivityIntervals(actId) {
+      if (state.apiMode !== 'live' || !state.apiKey.trim() || !actId) {
+        return [
+          { label: 'W-Up', moving_time: 600, average_watts: 155, average_heartrate: 106, average_cadence: 84 },
+          { label: 'FTP Set 1', moving_time: 900, average_watts: 268, average_heartrate: 146, average_cadence: 88 },
+          { label: 'Rest', moving_time: 300, average_watts: 135, average_heartrate: 112, average_cadence: 80 },
+          { label: 'FTP Set 2', moving_time: 900, average_watts: 264, average_heartrate: 151, average_cadence: 86 }
+        ];
+      }
+      const headers = { 'Authorization': getAuthHeader(), 'Accept': 'application/json' };
+      const res = await fetch(`https://intervals.icu/api/v1/activity/${actId}/intervals`, { headers });
+      if (!res.ok) throw new Error(`区間取得エラー (${res.status})`);
+      const data = await res.json();
+      const arr = Array.isArray(data) ? data : (data.icu_intervals || []);
+      return arr.filter(iv => iv.type === 'WORK' || iv.moving_time >= 60).slice(0, 12);
+    }
+
     // =========================================================================
-    // 5. READINESS & HALO ENGINES
+    // 5. READINESS, RIDE TELEMETRY & HALO ENGINES
     // =========================================================================
-    function computeReadiness() {
-      const today = getTodayISO();
+    function computeReadiness(targetDate = null) {
+      const today = targetDate || getTodayISO();
       const todayRec = state.wellness.find(w => w.id === today);
-      const synced = state.wellness.filter(hasVenuSynced);
+      const synced = state.wellness.filter(w => w.id <= today && hasVenuSynced(w));
       const lastSynced = synced.length ? extractW(synced[synced.length - 1]) : null;
       const latestLoad = extractW(todayRec || state.wellness[state.wellness.length - 1]);
-
       const isTodaySynced = hasVenuSynced(todayRec);
-      const useOverride = !!(state.override && state.override.date === today);
 
       const eff = {
         date: today,
         isTodaySynced,
-        useOverride,
-        lastSyncedDate: lastSynced?.id || null,
         ctl: latestLoad?.ctl ?? null,
         atl: latestLoad?.atl ?? null,
         form: latestLoad?.form ?? null,
         restingHR: isTodaySynced ? extractW(todayRec).restingHR : lastSynced?.restingHR ?? null,
-        hrv: useOverride ? state.override.hrv : (isTodaySynced ? extractW(todayRec).hrv : lastSynced?.hrv ?? null),
+        hrv: isTodaySynced ? extractW(todayRec).hrv : lastSynced?.hrv ?? null,
         hrvLow: lastSynced?.hrvLow ?? 59,
         hrvHigh: lastSynced?.hrvHigh ?? 74,
-        sleepH: useOverride ? state.override.sleepH : (isTodaySynced ? extractW(todayRec).sleepH : lastSynced?.sleepH ?? null),
+        sleepH: isTodaySynced ? extractW(todayRec).sleepH : lastSynced?.sleepH ?? null,
         sleepScore: isTodaySynced ? extractW(todayRec).sleepScore : lastSynced?.sleepScore ?? null,
-        readiness: useOverride ? state.override.readiness : (isTodaySynced ? extractW(todayRec).readiness : lastSynced?.readiness ?? null),
-        bbMax: useOverride ? state.override.bbMax : (isTodaySynced ? extractW(todayRec).bbMax : lastSynced?.bbMax ?? null),
+        readiness: isTodaySynced ? extractW(todayRec).readiness : lastSynced?.readiness ?? null,
+        bbMax: isTodaySynced ? extractW(todayRec).bbMax : lastSynced?.bbMax ?? null,
         bbMin: isTodaySynced ? extractW(todayRec).bbMin : lastSynced?.bbMin ?? null,
         skinTemp: isTodaySynced ? extractW(todayRec).skinTemp : lastSynced?.skinTemp ?? null
       };
 
-      const hrvs = synced.slice(-6).map(w => extractW(w).hrv).filter(v => v != null);
-      if (eff.hrv != null) hrvs.push(eff.hrv);
+      const hrvs = synced.slice(-7).map(w => extractW(w).hrv).filter(v => v != null);
       eff.hrv7 = hrvs.length ? +(hrvs.reduce((a, b) => a + b, 0) / hrvs.length).toFixed(1) : (lastSynced?.hrv7 ?? null);
 
       let fHrv = { label: '7日HRV', status: 'ok', score: 25, detail: `${eff.hrv7 ?? '--'}ms` };
@@ -854,13 +1063,12 @@ Drops：7,905,973/10,000,000"></textarea>
       if (fTemp.status === 'danger' || score < 55) {
         verdict = 'REST';
         title = 'REST：完全休養・睡眠優先';
-        if (fTemp.status === 'danger') reasons.push('皮膚温偏差が +0.5℃ 以上のため感染・炎症の初期兆候に警戒し、完全休養を推奨します。');
-        if (fSleep.status === 'danger') reasons.push(`睡眠（${fmtHM(eff.sleepH)}）またはBody Battery（${eff.bbMax ?? '--'}）の低下が顕著です。`);
-        if (!reasons.length) reasons.push('複数の回復指標が低下しています。完全休養または30分以内のZ1流しに留めてください。');
+        if (fTemp.status === 'danger') reasons.push('皮膚温偏差が +0.5℃ 以上のため感染・炎症兆候に警戒し、完全休養を推奨します。');
+        else reasons.push('複数の回復指標が低下しています。完全休養または30分以内のZ1流しに留めてください。');
       } else if (score < 80 || fSleep.status !== 'ok' || fReady.status === 'warn' || fForm.status === 'warn') {
         verdict = 'MODIFY';
         title = 'MODIFY：Z2・テンポ上限で調整';
-        reasons.push(`7日HRV（${eff.hrv7 ?? '--'}ms）は基準（${eff.hrvLow}–${eff.hrvHigh}ms）内で自律神経は安定していますが、疲労・睡眠面の調整が必要です。`);
+        reasons.push(`7日HRV（${eff.hrv7 ?? '--'}ms）は基準（${eff.hrvLow}–${eff.hrvHigh}ms）内で安定していますが、睡眠・回復面の調整が必要です。`);
         reasons.push('Z1〜Z2の有酸素ベース走やロボペーサー巡航でボリュームとDropsを積むのが合理的です。');
       } else {
         verdict = 'GO';
@@ -872,11 +1080,90 @@ Drops：7,905,973/10,000,000"></textarea>
       return { eff, score, verdict, title, reasons, factors: [fHrv, fTemp, fSleep, fReady, fForm] };
     }
 
-    function computeHaloStats() {
-      let totalUpgradeRemain = 0;
-      let totalHoursRemain = 0;
-      const bikes = {};
+    function parseZoneTimes(raw) {
+      if (!Array.isArray(raw) || raw.length === 0) return null;
+      const secsArr = raw.slice(0, 7).map((item, idx) => {
+        if (typeof item === 'number') return item;
+        if (item && typeof item === 'object') return item.secs ?? item.value ?? 0;
+        return 0;
+      });
+      const total = secsArr.reduce((a, b) => a + b, 0);
+      if (total <= 0) return null;
+      return secsArr.map((s, i) => ({
+        zone: `Z${i + 1}`,
+        name: ZONE_NAMES[i] || `Z${i + 1}`,
+        secs: s,
+        mins: Math.round(s / 60),
+        pct: +(s / total * 100).toFixed(1),
+        color: ZONE_COLORS[i] || '#64748b'
+      }));
+    }
 
+    function analyzeActivity(a) {
+      const np = a.icu_weighted_avg_watts || null;
+      const avgW = a.icu_average_watts || null;
+      const avgHR = a.average_heartrate || null;
+      const maxHR = a.max_heartrate || null;
+      const tss = a.icu_training_load != null ? Math.round(a.icu_training_load) : null;
+      const kj = a.icu_joules != null ? Math.round(a.icu_joules / 1000) : null;
+      const pwhr = a.decoupling != null ? +Number(a.decoupling).toFixed(1) : null;
+
+      const ef = (np && avgHR) ? +(np / avgHR).toFixed(2) : null;
+      const vi = (np && avgW) ? +(np / avgW).toFixed(2) : null;
+      const ifVal = a.icu_intensity != null ? +(a.icu_intensity / 100).toFixed(2) : (np && state.ftp ? +(np / state.ftp).toFixed(2) : null);
+
+      let viTag = '--', viClass = 'text-slate-400';
+      if (vi != null) {
+        if (vi <= 1.05) { viTag = '均等ペーシング'; viClass = 'text-emerald-300'; }
+        else if (vi <= 1.14) { viTag = '標準'; viClass = 'text-cyan-300'; }
+        else { viTag = 'インターミッテント'; viClass = 'text-amber-300'; }
+      }
+
+      let pwhrTag = '--', pwhrClass = 'text-slate-400';
+      if (pwhr != null) {
+        if (pwhr < 5.0) { pwhrTag = '安定 (<5%)'; pwhrClass = 'text-emerald-300'; }
+        else if (pwhr <= 8.0) { pwhrTag = '軽度ドリフト'; pwhrClass = 'text-amber-300'; }
+        else { pwhrTag = '疲労・脱水注意'; pwhrClass = 'text-rose-300'; }
+      }
+
+      // Energy & Carbs (weight-loss / RED-S protection)
+      const carbBurn = kj != null ? Math.round((kj * (ifVal != null && ifVal >= 0.8 ? 0.65 : 0.45)) / 4) : null;
+      const carbRec = kj != null ? Math.max(30, Math.round(carbBurn * 0.6)) : null;
+
+      // Cross-reference with that day's readiness
+      const actDate = (a.start_date_local || '').slice(0, 10);
+      const dayReadiness = computeReadiness(actDate || null);
+
+      let evalTitle = '標準セッション完了', evalDesc = '有酸素ベース・負荷ともに適正範囲内で消化できました。', evalStyle = 'bg-cyan-500/10 border-cyan-500/30 text-cyan-200';
+      if (pwhr != null && pwhr > 8.0) {
+        evalTitle = '有酸素ドリフト注意（Pw:HR > 8%）';
+        evalDesc = `後半の心拍ドリフト（${pwhr}%）が大きく、脱水・糖質枯渇または蓄積疲労のサインです。リカバリー糖質（約${carbRec ?? 60}g）と睡眠を優先してください。`;
+        evalStyle = 'bg-rose-500/15 border-rose-500/40 text-rose-200';
+      } else if (dayReadiness.verdict === 'REST' && ifVal != null && ifVal >= 0.75) {
+        evalTitle = 'オーバーリーチ警告（REST日に高強度）';
+        evalDesc = `休養推奨コンディション下でIF ${ifVal} を実施しました。翌日は完全オフまたはZ1流しで回復を優先してください。`;
+        evalStyle = 'bg-rose-500/15 border-rose-500/40 text-rose-200';
+      } else if (dayReadiness.verdict === 'MODIFY' && ifVal != null && ifVal <= 0.78 && (pwhr == null || pwhr < 5.0)) {
+        evalTitle = '適正調整（MODIFY日にZ2/テンポ上限で完遂）';
+        evalDesc = `コンディションに合わせ、IF ${ifVal}・Pw:HR ${pwhr ?? '--'}% で過負荷を避けつつ効率よくボリュームを積めました。`;
+        evalStyle = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200';
+      } else if (ifVal != null && ifVal >= 0.82) {
+        evalTitle = '高強度完遂（FTP / 閾値刺激）';
+        evalDesc = `IF ${ifVal} / TSS ${tss ?? '--'} の高強度セッションを消化。筋分解を防ぐため、直後の糖質・タンパク質補給を確実に行ってください。`;
+        evalStyle = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200';
+      } else if (pwhr != null && pwhr >= 5.0) {
+        evalTitle = '軽度ドリフト（Pw:HR 5–8%）';
+        evalDesc = `後半にやや心拍ドリフト（${pwhr}%）が見られます。室内冷却と水分・電解質補給を意識しましょう。`;
+        evalStyle = 'bg-amber-500/15 border-amber-500/40 text-amber-200';
+      }
+
+      const tiz = parseZoneTimes(a.icu_zone_times);
+      return { np, avgW, avgHR, maxHR, tss, kj, pwhr, ef, vi, ifVal, viTag, viClass, pwhrTag, pwhrClass, carbBurn, carbRec, evalTitle, evalDesc, evalStyle, tiz };
+    }
+
+    function computeHaloStats() {
+      let totalUpgradeRemain = 0, totalHoursRemain = 0;
+      const bikes = {};
       ['lux', 'cfr', 'aeroad'].forEach(k => {
         const spec = BIKE_SPECS[k];
         const b = state.halo.bikes[k];
@@ -890,68 +1177,61 @@ Drops：7,905,973/10,000,000"></textarea>
         const stagePct = curReq > 0 ? +(prog / curReq * 100).toFixed(1) : 100;
         const upgRemain = spec.costs.slice(b.stage).reduce((a, c) => a + c, 0);
         const hoursRemain = remain / spec.ratePerHour;
-
         totalUpgradeRemain += upgRemain;
         totalHoursRemain += hoursRemain;
-
         bikes[k] = { spec, stage: b.stage, progress: prog, curReq, stageRemain: Math.max(0, curReq - prog), stagePct, cum, totalReq, remain, pct, upgRemain, hoursRemain };
       });
-
       const surfaceRemain = Math.max(0, state.halo.targetDrops - state.halo.drops);
       const realRemain = surfaceRemain + totalUpgradeRemain;
       return { bikes, totalUpgradeRemain, totalHoursRemain, surfaceRemain, realRemain };
     }
 
     // =========================================================================
-    // 6. GEMINI BRIEFING BUILDER & RELIABLE CLIPBOARD COPY
+    // 6. ENHANCED GEMINI BRIEFING & CLIPBOARD COPY
     // =========================================================================
     function buildGeminiBriefing() {
       const res = computeReadiness();
       const e = res.eff;
       const halo = computeHaloStats();
 
-      // Weight stats
       const ws = state.wellness.map(w => w.weight).filter(v => v != null);
       const wLatest = ws.length ? ws[ws.length - 1] : null;
       const wAvg7 = ws.slice(-7).length ? +(ws.slice(-7).reduce((a, b) => a + b, 0) / ws.slice(-7).length).toFixed(2) : null;
 
-      // Last 7 days activities
-      const cutoff = addDaysISO(e.date, -7);
-      const acts7 = state.activities.filter(a => (a.start_date_local || '').slice(0, 10) >= cutoff);
+      // Up to 5 latest valid activities (excluding Strava-restricted rows)
+      const validActs = state.activities.filter(a => !isStravaRestricted(a)).slice(0, 5);
 
-      let md = `以下の最新データをもとに、今日のトレーニング強度判断（GO / MODIFY / REST）、睡眠・自律神経・減量/RED-S観点の注意点、およびCanyon Halo 3台（Lux・Speedmax CFR・Aeroad 2024）＋Dropsの最適配分について、根拠を明示して簡潔かつ率直にアドバイスしてください。\n\n`;
+      let md = `以下の最新データをもとに、①今日のトレーニング強度判断（GO / MODIFY / REST）、②睡眠・自律神経・減量(${state.goalWeight.toFixed(1)}kg目標)/RED-S観点の注意点、③直近ライドの質（EF・VI・Pw:HR・ゾーン配分）の評価、④Canyon Halo 3台（Lux・Speedmax CFR・Aeroad 2024）＋Dropsの最適配分について、根拠を明示して簡潔かつ率直にアドバイスしてください。\n\n`;
 
       md += `## 1. 最新コンディション & Venu 4 サマリー (${e.date})\n`;
-      md += `- **データ種別**: ${state.apiMode === 'live' ? 'Intervals.icu ライブ' : 'デモデータ'} / Venu 4本日分: ${e.isTodaySynced ? '同期済み' : '未同期'}${e.useOverride ? '（※朝5秒クイック一時入力を適用中）' : ''}\n`;
+      md += `- **データ種別**: ${state.apiMode === 'live' ? 'Intervals.icu ライブ' : 'デモデータ'} / Venu 4本日分: ${e.isTodaySynced ? '同期済み' : '未同期'}\n`;
       md += `- **アプリ判定**: ${res.title}（スコア ${res.score}/100）\n`;
-      res.reasons.forEach(r => { md += `  - ${r}\n`; });
-      md += `- **トレーニング負荷**: CTL ${e.ctl ?? '--'} / ATL ${e.atl ?? '--'} / Form(TSB) ${e.form ?? '--'}\n`;
-      md += `- **体重管理**: 最新 ${wLatest != null ? wLatest.toFixed(1) : '--'}kg / 7日平均 ${wAvg7 != null ? wAvg7.toFixed(2) : '--'}kg（目標 ${TARGET_WEIGHT.toFixed(1)}kg まで ${wAvg7 != null ? (wAvg7 - TARGET_WEIGHT).toFixed(1) : '--'}kg）\n`;
+      md += `- **トレーニング負荷**: CTL ${e.ctl ?? '--'} / ATL ${e.atl ?? '--'} / Form(TSB) ${e.form ?? '--'} (設定FTP ${state.ftp}W)\n`;
+      md += `- **体重管理**: 最新 ${wLatest != null ? wLatest.toFixed(1) : '--'}kg / 7日平均 ${wAvg7 != null ? wAvg7.toFixed(2) : '--'}kg（目標 ${state.goalWeight.toFixed(1)}kg まで ${wAvg7 != null ? (wAvg7 - state.goalWeight).toFixed(1) : '--'}kg）\n`;
       md += `- **自律神経・心肺**: 安静心拍 ${e.restingHR ?? '--'}bpm / 夜間HRV ${e.hrv ?? '--'}ms / 7日HRV平均 ${e.hrv7 ?? '--'}ms（基準 ${e.hrvLow}–${e.hrvHigh}ms）\n`;
       md += `- **睡眠・回復**: 睡眠 ${fmtHM(e.sleepH)}（スコア ${e.sleepScore ?? '--'}）/ レディネス ${e.readiness ?? '--'} / Body Battery Max ${e.bbMax ?? '--'}・Min ${e.bbMin ?? '--'} / 皮膚温偏差 ${e.skinTemp != null ? (e.skinTemp >= 0 ? '+' : '') + e.skinTemp.toFixed(2) + '℃' : '--'}\n\n`;
 
-      md += `## 2. 直近7日間のアクティビティ\n`;
-      if (acts7.length === 0) {
-        md += `- 記録なし\n`;
+      md += `## 2. 直近の有効アクティビティ詳細（Strava制限行は除外・最大5件）\n`;
+      if (validActs.length === 0) {
+        md += `- 有効な記録なし\n`;
       } else {
-        acts7.forEach(a => {
-          const isStrava = a.source === 'STRAVA' && !a.name;
-          const title = isStrava ? '(Strava経由・API制限)' : (a.name || 'Workout');
+        validActs.forEach(a => {
+          const m = analyzeActivity(a);
           const dur = a.moving_time ? Math.round(a.moving_time / 60) + '分' : '--';
           const dist = a.distance ? (a.distance / 1000).toFixed(1) + 'km' : '--';
           const elev = a.total_elevation_gain != null ? Math.round(a.total_elevation_gain) + 'm' : '--';
-          const np = a.icu_weighted_avg_watts ? Math.round(a.icu_weighted_avg_watts) + 'W' : '--';
-          const hr = a.average_heartrate ? Math.round(a.average_heartrate) + 'bpm' : '--';
-          const tss = a.icu_training_load ? Math.round(a.icu_training_load) : '--';
-          const kj = a.icu_joules ? Math.round(a.icu_joules / 1000) + 'kJ' : '--';
-          md += `- ${(a.start_date_local || '').slice(0, 10)} | ${title} [${a.source || '--'}] | ${dur} / ${dist} / ${elev} | NP ${np} / HR ${hr} / TSS ${tss} / ${kj}\n`;
+          const tizStr = m.tiz ? m.tiz.filter(z => z.mins > 0).map(z => `${z.zone}:${z.mins}m(${z.pct}%)`).join(' ') : 'なし';
+          md += `- **${(a.start_date_local || '').slice(0, 10)} | ${a.name || 'Workout'} [${a.source || '--'}]**\n`;
+          md += `  - 基本: ${dur} / ${dist} / ${elev} | NP ${m.np ?? '--'}W (Avg ${m.avgW ?? '--'}W, VI ${m.vi ?? '--'}) | HR ${m.avgHR ?? '--'}bpm | EF ${m.ef ?? '--'} | IF ${m.ifVal ?? '--'} | TSS ${m.tss ?? '--'} | Pw:HR ${m.pwhr != null ? m.pwhr + '%' : '--'}\n`;
+          md += `  - 消費・補給: ${m.kj ?? '--'}kJ (推奨回復糖質 約${m.carbRec ?? '--'}g) | TiZ: ${tizStr}\n`;
         });
       }
       md += `\n`;
 
-      md += `## 3. 最新主観ログ (${state.subjectiveLog.date || e.date})\n`;
-      md += `- 脚の疲労感: ${state.subjectiveLog.soreness ?? '--'}/5 / 立ち仕事・業務負荷: ${state.subjectiveLog.fatigue ?? '--'}/5\n`;
-      md += `- メモ: ${state.subjectiveLog.comments || 'なし'}\n\n`;
+      const latestSubj = state.subjList[0] || { date: e.date, soreness: '--', fatigue: '--', comments: 'なし' };
+      md += `## 3. 最新主観ログ (${latestSubj.date})\n`;
+      md += `- 脚の疲労感: ${latestSubj.soreness}/5 / 立ち仕事・業務負荷: ${latestSubj.fatigue}/5\n`;
+      md += `- メモ: ${latestSubj.comments || 'なし'}\n\n`;
 
       const b = halo.bikes;
       md += `## 4. Canyon Halo 進捗 & Drops (${state.halo.updatedDate})\n`;
@@ -964,28 +1244,27 @@ Drops：7,905,973/10,000,000"></textarea>
     }
 
     function copyTextReliable(text, successMsg) {
-      const fallbackCopy = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '0';
-        ta.style.left = '0';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (_) {}
-        document.body.removeChild(ta);
-        showToast(ok ? successMsg : 'コピーに失敗しました', !ok);
-      };
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
 
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallbackCopy);
+      if (ok) {
+        showToast(successMsg);
+      } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast('コピーに失敗しました', true));
       } else {
-        fallbackCopy();
+        showToast('コピーに失敗しました', true);
       }
     }
 
@@ -993,12 +1272,26 @@ Drops：7,905,973/10,000,000"></textarea>
       copyTextReliable(buildGeminiBriefing(), 'コピー完了！Geminiにそのまま貼り付けてください');
     }
 
-    function openPreviewModal() {
-      document.getElementById('modal-preview-text').textContent = buildGeminiBriefing();
-      document.getElementById('preview-modal').classList.remove('hidden');
-    }
-    function closePreviewModal() {
-      document.getElementById('preview-modal').classList.add('hidden');
+    function copySingleRideReport() {
+      const a = state.selectedActivity;
+      if (!a) return;
+      const m = analyzeActivity(a);
+      const tizStr = m.tiz ? m.tiz.filter(z => z.mins > 0).map(z => `${z.zone}:${z.mins}分(${z.pct}%)`).join(', ') : 'データなし';
+      let txt = `以下の単走ライドデータを解析し、ペーシング・有酸素効率・減量期リカバリーの観点で評価とアドバイスをください。\n\n`;
+      txt += `### ${(a.start_date_local || '').slice(0, 10)} | ${a.name || 'Workout'} [${a.source || '--'}]\n`;
+      txt += `- 自動評価: ${m.evalTitle}\n`;
+      txt += `- 時間: ${a.moving_time ? Math.round(a.moving_time / 60) + '分' : '--'} / 距離: ${a.distance ? (a.distance / 1000).toFixed(1) + 'km' : '--'} / 標高: ${a.total_elevation_gain != null ? Math.round(a.total_elevation_gain) + 'm' : '--'}\n`;
+      txt += `- NP: ${m.np ?? '--'}W / AvgW: ${m.avgW ?? '--'}W / VI: ${m.vi ?? '--'} (${m.viTag})\n`;
+      txt += `- AvgHR: ${m.avgHR ?? '--'}bpm / MaxHR: ${m.maxHR ?? '--'}bpm / EF: ${m.ef ?? '--'} / Pw:HR: ${m.pwhr != null ? m.pwhr + '%' : '--'} (${m.pwhrTag})\n`;
+      txt += `- IF: ${m.ifVal ?? '--'} / TSS: ${m.tss ?? '--'} / 消費: ${m.kj ?? '--'}kJ (推奨回復糖質: 約${m.carbRec ?? '--'}g)\n`;
+      txt += `- TiZ: ${tizStr}\n`;
+      if (state.selectedIntervals.length) {
+        txt += `- インターバル:\n`;
+        state.selectedIntervals.forEach((iv, i) => {
+          txt += `  - ${iv.label || 'Set ' + (i + 1)}: ${fmtSecMin(iv.moving_time)} / ${iv.average_watts ? Math.round(iv.average_watts) + 'W' : '--'} / HR ${iv.average_heartrate ? Math.round(iv.average_heartrate) : '--'}\n`;
+        });
+      }
+      copyTextReliable(txt, 'このライドの解析データをコピーしました');
     }
 
     // =========================================================================
@@ -1009,8 +1302,7 @@ Drops：7,905,973/10,000,000"></textarea>
       const halo = computeHaloStats();
 
       // Header Badges
-      const apiBadge = document.getElementById('badge-api-mode');
-      apiBadge.innerHTML = state.apiMode === 'live'
+      document.getElementById('badge-api-mode').innerHTML = state.apiMode === 'live'
         ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="text-emerald-300">ライブ</span>'
         : '<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span><span class="text-cyan-300">デモ</span>';
 
@@ -1018,21 +1310,23 @@ Drops：7,905,973/10,000,000"></textarea>
       document.getElementById('badge-venu-mini').className = res.eff.isTodaySynced ? 'text-[10px] font-semibold text-emerald-300' : 'text-[10px] font-semibold text-amber-300';
 
       const fullBadge = document.getElementById('badge-venu-full');
-      if (res.eff.isTodaySynced) {
-        fullBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        fullBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Venu 4 本日分 同期済み';
-      } else {
-        fullBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
-        fullBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Venu 4 本日分 未同期';
-      }
+      fullBadge.className = res.eff.isTodaySynced
+        ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+        : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+      fullBadge.textContent = res.eff.isTodaySynced ? 'Venu4 同期済み' : 'Venu4 未同期';
 
       document.getElementById('today-date-lbl').textContent = res.eff.date;
-      document.getElementById('pill-override-active').classList.toggle('hidden', !res.eff.useOverride);
+      document.getElementById('kpi-ftp-badge').textContent = `FTP ${state.ftp}W`;
 
       renderTodayTab(res, halo);
-      renderHaloTab(halo);
       renderTrendsTab();
+      renderHaloTab(halo);
+      renderSubjTab();
+
       document.getElementById('set-api-key').value = state.apiKey;
+      document.getElementById('set-ftp').value = state.ftp;
+      document.getElementById('set-goal-weight').value = state.goalWeight;
+      document.getElementById('toggle-hide-strava').checked = state.hideStrava;
     }
 
     function renderTodayTab(res, halo) {
@@ -1046,8 +1340,6 @@ Drops：7,905,973/10,000,000"></textarea>
       pill.className = `inline-flex items-center px-3.5 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border ${styles[res.verdict]}`;
       pill.textContent = res.title;
       document.getElementById('verdict-score').textContent = res.score;
-      document.getElementById('verdict-source-badge').textContent = e.useOverride
-        ? '朝5秒クイック値適用' : (e.isTodaySynced ? '本日分同期済み' : `昨日分 (${e.lastSyncedDate || '--'}) ベース`);
       document.getElementById('verdict-reasons').innerHTML = res.reasons.map(r => `<p>• ${r}</p>`).join('');
 
       const fStyle = { ok: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300', warn: 'border-amber-500/30 bg-amber-500/10 text-amber-300', danger: 'border-rose-500/30 bg-rose-500/10 text-rose-300' };
@@ -1063,123 +1355,97 @@ Drops：7,905,973/10,000,000"></textarea>
       const recMetrics = document.getElementById('rec-bike-metrics');
       if (res.verdict === 'GO') {
         recTitle.textContent = '登り：Lux ＋ 下り：Aeroad 2024';
-        recDesc.textContent = '高強度OK！Alpe du Zwift（まとまりON）でLuxの標高を稼ぎ、山頂でAeroadに乗り換えて下り+12km回収が最効率です。';
+        recDesc.textContent = '高強度OK！Alpe du Zwift登坂でLuxの標高を稼ぎ、下りでAeroadへ乗り換えて距離を回収するのが最効率です。';
         recMetrics.innerHTML = `
           <div class="flex justify-between"><span class="text-slate-400">Lux St.${halo.bikes.lux.stage + 1} 残り</span><strong class="text-emerald-300">${halo.bikes.lux.stageRemain.toLocaleString()} m</strong></div>
           <div class="flex justify-between"><span class="text-slate-400">Aeroad St.${halo.bikes.aeroad.stage + 1} 残り</span><strong class="text-amber-300">${halo.bikes.aeroad.stageRemain.toLocaleString()} km</strong></div>`;
       } else if (res.verdict === 'MODIFY') {
         recTitle.textContent = 'Aeroad 2024 (ペーサー) / Speedmax CFR';
-        recDesc.textContent = 'Z2ベース走の日。Coco/YumiでAeroadの距離＋2.5倍Dropsを稼ぐか、ソロZ2でCFRの時間を削りましょう。';
+        recDesc.textContent = 'Z2調整日。平坦ロボペーサーでAeroadの距離＋2.5倍Dropsを稼ぐか、ソロZ2でCFRの時間を消化しましょう。';
         recMetrics.innerHTML = `
           <div class="flex justify-between"><span class="text-slate-400">Aeroad St.${halo.bikes.aeroad.stage + 1} 残り</span><strong class="text-amber-300">${halo.bikes.aeroad.stageRemain.toLocaleString()} km</strong></div>
           <div class="flex justify-between"><span class="text-slate-400">CFR St.${halo.bikes.cfr.stage + 1} 残り</span><strong class="text-cyan-300">${halo.bikes.cfr.stageRemain.toLocaleString()} 分</strong></div>`;
       } else {
         recTitle.textContent = '完全休養（回すなら CFR 30分以内）';
-        recDesc.textContent = '睡眠・回復を最優先。どうしても回す場合のみ速度非依存のSpeedmax CFRでZ1流しに留めてください。';
+        recDesc.textContent = '回復を最優先。どうしても回す場合のみ速度非依存のSpeedmax CFRでZ1流しに留めてください。';
         recMetrics.innerHTML = `
           <div class="flex justify-between"><span class="text-slate-400">CFR St.${halo.bikes.cfr.stage + 1} 残り</span><strong class="text-cyan-300">${halo.bikes.cfr.stageRemain.toLocaleString()} 分</strong></div>
           <div class="flex justify-between"><span class="text-slate-400">実質残りDrops</span><strong class="text-amber-300">${halo.realRemain.toLocaleString()}</strong></div>`;
       }
 
-      // Weight & RED-S
-      const recent7 = state.activities.filter(a => (a.start_date_local || '').slice(0, 10) >= addDaysISO(e.date, -7));
-      const kj7 = recent7.reduce((s, a) => s + Math.round((a.icu_joules || 0) / 1000), 0);
-      const maxKj3d = state.activities.filter(a => (a.start_date_local || '').slice(0, 10) >= addDaysISO(e.date, -3))
-        .reduce((m, a) => Math.max(m, Math.round((a.icu_joules || 0) / 1000)), 0);
-
-      document.getElementById('w-kj7').textContent = kj7.toLocaleString();
-      document.getElementById('w-kj-max').textContent = maxKj3d.toLocaleString();
-      document.getElementById('alert-refeed').classList.toggle('hidden', maxKj3d < 1800);
-
+      // KPIs
       const ws = state.wellness.map(w => w.weight).filter(v => v != null);
       const wLatest = ws.length ? ws[ws.length - 1] : null;
       const wAvg7 = ws.slice(-7).length ? +(ws.slice(-7).reduce((a, b) => a + b, 0) / ws.slice(-7).length).toFixed(2) : null;
-      const wPrev7 = ws.slice(-14, -7).length ? +(ws.slice(-14, -7).reduce((a, b) => a + b, 0) / ws.slice(-14, -7).length).toFixed(2) : null;
-      const wRate = (wAvg7 != null && wPrev7 != null) ? +(wAvg7 - wPrev7).toFixed(2) : null;
-
-      document.getElementById('w-latest').textContent = wLatest != null ? wLatest.toFixed(1) : '--';
-      document.getElementById('w-avg7').textContent = wAvg7 != null ? wAvg7.toFixed(2) : '--';
-      document.getElementById('w-diff').textContent = wAvg7 != null ? (wAvg7 - TARGET_WEIGHT).toFixed(1) : '--';
-      document.getElementById('w-rate').textContent = wRate != null ? `${wRate > 0 ? '+' : ''}${wRate.toFixed(2)}kg` : '--';
+      const recent7 = state.activities.filter(a => !isStravaRestricted(a) && (a.start_date_local || '').slice(0, 10) >= addDaysISO(e.date, -7));
+      const kj7 = recent7.reduce((s, a) => s + Math.round((a.icu_joules || 0) / 1000), 0);
 
       document.getElementById('kpi-form').textContent = e.form != null ? (e.form > 0 ? `+${e.form}` : e.form) : '--';
       document.getElementById('kpi-ctl').textContent = e.ctl ?? '--';
       document.getElementById('kpi-atl').textContent = e.atl ?? '--';
-    }
-
-    function renderHaloTab(halo) {
-      document.getElementById('halo-real-remain').textContent = halo.realRemain.toLocaleString();
-      document.getElementById('halo-drops-cur').textContent = state.halo.drops.toLocaleString();
-      document.getElementById('halo-upgrade-remain').textContent = halo.totalUpgradeRemain.toLocaleString();
-      document.getElementById('halo-total-hours').textContent = `約 ${halo.totalHoursRemain.toFixed(1)} 時間`;
-      document.getElementById('halo-updated-date').textContent = state.halo.updatedDate;
-
-      document.getElementById('halo-bikes-grid').innerHTML = ['lux', 'cfr', 'aeroad'].map(k => {
-        const b = halo.bikes[k];
-        return `
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-sm font-extrabold text-white">${b.spec.name}</h3>
-                <p class="text-[11px] text-slate-400">Stage ${b.stage}/5 ・ ${b.spec.type}</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 text-white tabular-nums">${b.pct}%</span>
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] tabular-nums">
-                <span class="text-slate-400">現ステージ</span>
-                <strong class="text-white">${b.stage < 5 ? `${b.progress.toLocaleString()} / ${b.curReq.toLocaleString()} ${b.spec.unit}` : '完了'}</strong>
-              </div>
-              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full rounded-full" style="width:${b.stagePct}%; background:${b.spec.color}"></div>
-              </div>
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800 text-xs space-y-1 tabular-nums">
-              <div class="flex justify-between"><span class="text-slate-400">全体残り</span><strong class="text-slate-200">${b.remain.toLocaleString()} ${b.spec.unit}</strong></div>
-              <div class="flex justify-between"><span class="text-slate-400">残り強化費</span><strong class="text-rose-300">${b.upgRemain.toLocaleString()}</strong></div>
-            </div>
-          </div>`;
-      }).join('');
-
-      // Sync direct form
-      document.getElementById('hf-drops').value = state.halo.drops;
-      ['lux', 'cfr', 'aeroad'].forEach(k => {
-        document.getElementById(`hf-${k}-st`).value = state.halo.bikes[k].stage;
-        document.getElementById(`hf-${k}-pr`).value = state.halo.bikes[k].progress;
-      });
-
-      // ETA table
-      const paces = [1.5, 2.0, 2.5];
-      document.getElementById('halo-eta-table').innerHTML = paces.map(p => {
-        const days = Math.ceil(halo.totalHoursRemain / p);
-        return `
-          <tr>
-            <td class="py-2 pr-2 font-semibold">${p.toFixed(1)} 時間 / 日</td>
-            <td class="py-2 px-2 text-right">約 ${days} 日</td>
-            <td class="py-2 pl-2 text-right text-cyan-300 font-bold">${formatJPDate(addDaysISO(state.halo.updatedDate, days))}</td>
-          </tr>`;
-      }).join('');
-    }
-
-    function destroyChart(id) {
-      if (state.charts[id]) { state.charts[id].destroy(); delete state.charts[id]; }
+      document.getElementById('kpi-weight').textContent = wLatest != null ? wLatest.toFixed(1) : '--';
+      document.getElementById('kpi-weight7').textContent = wAvg7 != null ? wAvg7.toFixed(2) : '--';
+      document.getElementById('kpi-weight-diff').textContent = wAvg7 != null ? `${(wAvg7 - state.goalWeight).toFixed(1)}kg` : '--';
+      document.getElementById('kpi-hrv').textContent = e.hrv ?? '--';
+      document.getElementById('kpi-hrv7').textContent = e.hrv7 ?? '--';
+      document.getElementById('kpi-hrv-base').textContent = `${e.hrvLow}-${e.hrvHigh}`;
+      document.getElementById('kpi-rhr').textContent = e.restingHR ?? '--';
+      document.getElementById('kpi-temp').textContent = e.skinTemp != null ? `${e.skinTemp >= 0 ? '+' : ''}${e.skinTemp.toFixed(2)}℃` : '--';
+      document.getElementById('kpi-sleep').textContent = fmtHM(e.sleepH);
+      document.getElementById('kpi-sleep-score').textContent = e.sleepScore ?? '--';
+      document.getElementById('kpi-bb-max').textContent = e.bbMax ?? '--';
+      document.getElementById('kpi-bb-min').textContent = e.bbMin ?? '--';
+      document.getElementById('kpi-ready').textContent = e.readiness ?? '--';
+      document.getElementById('kpi-kj7').textContent = kj7.toLocaleString();
     }
 
     function renderTrendsTab() {
-      document.getElementById('table-activities').innerHTML = state.activities.slice(0, 15).map(a => {
-        const isStrava = a.source === 'STRAVA' && !a.name;
-        return `
-          <tr class="${isStrava ? 'bg-amber-500/5 text-amber-300' : ''}">
-            <td class="py-2 pr-2 whitespace-nowrap">${(a.start_date_local || '').slice(5, 10)}</td>
-            <td class="py-2 px-2 max-w-[160px] truncate">${isStrava ? '⚠ Strava API制限' : (a.name || 'Workout')}</td>
-            <td class="py-2 px-2 text-right">${a.moving_time ? Math.round(a.moving_time / 60) + 'm' : '--'}</td>
-            <td class="py-2 px-2 text-right">${a.distance ? (a.distance / 1000).toFixed(1) : '--'}</td>
-            <td class="py-2 px-2 text-right">${a.icu_weighted_avg_watts ? Math.round(a.icu_weighted_avg_watts) : '--'}</td>
-            <td class="py-2 px-2 text-right">${a.average_heartrate ? Math.round(a.average_heartrate) : '--'}</td>
-            <td class="py-2 px-2 text-right font-bold">${a.icu_training_load ? Math.round(a.icu_training_load) : '--'}</td>
-            <td class="py-2 pl-2 text-right">${a.icu_joules ? Math.round(a.icu_joules / 1000) : '--'}</td>
-          </tr>`;
-      }).join('');
+      const restrictedCount = state.activities.filter(isStravaRestricted).length;
+      document.getElementById('strava-hidden-count').textContent = state.hideStrava ? `${restrictedCount}件非表示中` : `全件表示中`;
+
+      const list = state.hideStrava ? state.activities.filter(a => !isStravaRestricted(a)) : state.activities;
+      const container = document.getElementById('activities-list');
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">表示できるアクティビティがありません。</div>`;
+      } else {
+        container.innerHTML = list.slice(0, 25).map((a, idx) => {
+          const isRestr = isStravaRestricted(a);
+          if (isRestr) {
+            return `
+              <div class="py-2.5 flex items-center justify-between gap-2 text-xs text-amber-300/80 bg-amber-500/5 px-2 rounded-lg my-0.5">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="tabular-nums text-[11px] text-slate-400">${(a.start_date_local || '').slice(5, 10)}</span>
+                  <span class="truncate">⚠ Strava API制限（詳細非公開）</span>
+                </div>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">STRAVA</span>
+              </div>`;
+          }
+          const m = analyzeActivity(a);
+          const origIdx = state.activities.indexOf(a);
+          const srcColor = a.source === 'ZWIFT' ? 'bg-orange-500/15 text-orange-300 border-orange-500/30'
+            : (a.source === 'WAHOO' ? 'bg-blue-500/15 text-blue-300 border-blue-500/30' : 'bg-slate-800 text-slate-300 border-slate-700');
+          return `
+            <button onclick="openRideModal(${origIdx})" class="w-full py-3 px-1.5 flex items-center justify-between gap-2 text-left hover:bg-slate-800/40 rounded-xl transition active:scale-[0.99]">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-400 tabular-nums">${(a.start_date_local || '').slice(5, 10)}</span>
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded border ${srcColor}">${a.source || 'ACT'}</span>
+                  <span class="text-xs sm:text-sm font-bold text-white truncate">${a.name || 'Workout'}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-400 tabular-nums">
+                  <span>${a.moving_time ? Math.round(a.moving_time / 60) + '分' : '--'}</span>
+                  <span>${a.distance ? (a.distance / 1000).toFixed(1) + 'km' : '--'}</span>
+                  <span>NP <strong class="text-slate-200">${m.np ?? '--'}W</strong></span>
+                  <span>HR <strong class="text-slate-200">${m.avgHR ?? '--'}</strong></span>
+                  <span>TSS <strong class="text-amber-300">${m.tss ?? '--'}</strong></span>
+                  <span>EF <strong class="text-cyan-300">${m.ef ?? '--'}</strong></span>
+                </div>
+              </div>
+              <span class="text-slate-500 text-lg font-bold pl-1 shrink-0">›</span>
+            </button>`;
+        }).join('');
+      }
 
       if (typeof Chart === 'undefined') return;
       const data = state.wellness.slice(-28).map(extractW);
@@ -1192,6 +1458,8 @@ Drops：7,905,973/10,000,000"></textarea>
           y: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' } }
         }
       };
+
+      const destroyChart = id => { if (state.charts[id]) { state.charts[id].destroy(); delete state.charts[id]; } };
 
       destroyChart('ctl');
       state.charts.ctl = new Chart(document.getElementById('chart-ctl'), {
@@ -1214,8 +1482,8 @@ Drops：7,905,973/10,000,000"></textarea>
           labels,
           datasets: [
             { type: 'line', label: '7日平均', data: data.map(d => d.hrv7), borderColor: '#22d3ee', tension: 0.3, pointRadius: 1.5 },
-            { type: 'line', label: '上限(74)', data: data.map(d => d.hrvHigh), borderColor: 'rgba(16,185,129,0.5)', borderDash: [3, 3], pointRadius: 0 },
-            { type: 'line', label: '下限(59)', data: data.map(d => d.hrvLow), borderColor: 'rgba(16,185,129,0.5)', borderDash: [3, 3], pointRadius: 0 },
+            { type: 'line', label: '上限', data: data.map(d => d.hrvHigh), borderColor: 'rgba(16,185,129,0.5)', borderDash: [3, 3], pointRadius: 0 },
+            { type: 'line', label: '下限', data: data.map(d => d.hrvLow), borderColor: 'rgba(16,185,129,0.5)', borderDash: [3, 3], pointRadius: 0 },
             { label: '夜間HRV', data: data.map(d => d.hrv), backgroundColor: 'rgba(34,211,238,0.28)', borderRadius: 3 }
           ]
         },
@@ -1253,8 +1521,175 @@ Drops：7,905,973/10,000,000"></textarea>
       });
     }
 
+    function renderHaloTab(halo) {
+      document.getElementById('halo-real-remain').textContent = halo.realRemain.toLocaleString();
+      document.getElementById('halo-drops-cur').textContent = state.halo.drops.toLocaleString();
+      document.getElementById('halo-upgrade-remain').textContent = halo.totalUpgradeRemain.toLocaleString();
+      document.getElementById('halo-total-hours').textContent = `約 ${halo.totalHoursRemain.toFixed(1)} 時間`;
+      document.getElementById('halo-updated-date').textContent = state.halo.updatedDate;
+
+      document.getElementById('halo-bikes-grid').innerHTML = ['lux', 'cfr', 'aeroad'].map(k => {
+        const b = halo.bikes[k];
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-[#111827] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-white">${b.spec.name}</h3>
+                <p class="text-[11px] text-slate-400">Stage ${b.stage}/5 ・ ${b.spec.type}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 text-white tabular-nums">${b.pct}%</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] tabular-nums">
+                <span class="text-slate-400">現ステージ</span>
+                <strong class="text-white">${b.stage < 5 ? `${b.progress.toLocaleString()} / ${b.curReq.toLocaleString()} ${b.spec.unit}` : '完了'}</strong>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${b.stagePct}%; background:${b.spec.color}"></div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800 text-xs space-y-1 tabular-nums">
+              <div class="flex justify-between"><span class="text-slate-400">全体残り</span><strong class="text-slate-200">${b.remain.toLocaleString()} ${b.spec.unit}</strong></div>
+              <div class="flex justify-between"><span class="text-slate-400">残り強化費</span><strong class="text-rose-300">${b.upgRemain.toLocaleString()}</strong></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('hf-drops').value = state.halo.drops;
+      ['lux', 'cfr', 'aeroad'].forEach(k => {
+        document.getElementById(`hf-${k}-st`).value = state.halo.bikes[k].stage;
+        document.getElementById(`hf-${k}-pr`).value = state.halo.bikes[k].progress;
+      });
+
+      const paces = [1.5, 2.0];
+      document.getElementById('halo-eta-table').innerHTML = paces.map(p => {
+        const days = Math.ceil(halo.totalHoursRemain / p);
+        return `
+          <tr>
+            <td class="py-2 pr-2 font-semibold">${p.toFixed(1)} 時間 / 日</td>
+            <td class="py-2 px-2 text-right">約 ${days} 日</td>
+            <td class="py-2 pl-2 text-right text-cyan-300 font-bold">${formatJPDate(addDaysISO(state.halo.updatedDate, days))}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderSubjTab() {
+      const box = document.getElementById('subj-history-list');
+      if (!state.subjList.length) {
+        box.innerHTML = '<div class="text-xs text-slate-400">履歴はまだありません。</div>';
+        return;
+      }
+      box.innerHTML = state.subjList.slice(0, 10).map(item => `
+        <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800 space-y-1 text-xs">
+          <div class="flex items-center justify-between">
+            <strong class="text-cyan-300 tabular-nums">${item.date}</strong>
+            <span class="text-[11px] text-slate-400">脚疲労: <strong class="text-white">${item.soreness}/5</strong> ・ 業務負荷: <strong class="text-white">${item.fatigue}/5</strong></span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">${item.comments || '（メモなし）'}</p>
+        </div>`).join('');
+    }
+
     // =========================================================================
-    // 8. INTERACTIONS (TABS, OVERRIDE, HALO, LOG, SETTINGS)
+    // 8. RIDE DETAIL ANALYSIS MODAL LOGIC
+    // =========================================================================
+    async function openRideModal(actIndex) {
+      const a = state.activities[actIndex];
+      if (!a) return;
+      state.selectedActivity = a;
+      state.selectedIntervals = [];
+
+      const m = analyzeActivity(a);
+      document.getElementById('rm-date').textContent = (a.start_date_local || '').replace('T', ' ').slice(0, 16);
+      document.getElementById('rm-source').textContent = a.source || 'ACT';
+      document.getElementById('rm-title').textContent = a.name || 'Workout';
+
+      const banner = document.getElementById('rm-eval-banner');
+      banner.className = `p-3.5 rounded-xl border space-y-1 ${m.evalStyle}`;
+      document.getElementById('rm-eval-title').textContent = m.evalTitle;
+      document.getElementById('rm-eval-desc').textContent = m.evalDesc;
+
+      document.getElementById('rm-ef').textContent = m.ef != null ? m.ef.toFixed(2) : '--';
+      document.getElementById('rm-vi').textContent = m.vi != null ? m.vi.toFixed(2) : '--';
+      document.getElementById('rm-vi-tag').textContent = m.viTag;
+      document.getElementById('rm-vi-tag').className = `text-[10px] font-bold truncate ${m.viClass}`;
+      document.getElementById('rm-pwhr').textContent = m.pwhr != null ? `${m.pwhr}%` : '--';
+      document.getElementById('rm-pwhr-tag').textContent = m.pwhrTag;
+      document.getElementById('rm-pwhr-tag').className = `text-[10px] font-bold truncate ${m.pwhrClass}`;
+      document.getElementById('rm-if').textContent = m.ifVal != null ? m.ifVal.toFixed(2) : '--';
+      document.getElementById('rm-tss-mini').textContent = `TSS ${m.tss ?? '--'}`;
+
+      document.getElementById('rm-dur').textContent = a.moving_time ? `${Math.round(a.moving_time / 60)}分` : '--';
+      document.getElementById('rm-dist').textContent = a.distance ? `${(a.distance / 1000).toFixed(1)}km` : '--';
+      document.getElementById('rm-elev').textContent = a.total_elevation_gain != null ? `${Math.round(a.total_elevation_gain)}m` : '--';
+      document.getElementById('rm-pwr').textContent = `${m.np ?? '--'} / ${m.avgW ?? '--'}W`;
+      document.getElementById('rm-hr').textContent = `${m.avgHR ?? '--'} / ${m.maxHR ?? '--'}`;
+      document.getElementById('rm-cad').textContent = a.average_cadence ? `${Math.round(a.average_cadence)}rpm` : '--';
+
+      document.getElementById('rm-kj').textContent = m.kj != null ? `${m.kj.toLocaleString()} kJ` : '-- kJ';
+      document.getElementById('rm-carb-burn').textContent = m.carbBurn != null ? `約 ${m.carbBurn} g` : '-- g';
+      document.getElementById('rm-carb-rec').textContent = m.carbRec != null ? `約 ${m.carbRec} g` : '-- g';
+
+      // Render TiZ horizontal bars
+      const tizBox = document.getElementById('rm-tiz-bars');
+      if (!m.tiz) {
+        tizBox.innerHTML = '<div class="text-xs text-slate-500">パワーゾーンデータがありません。</div>';
+      } else {
+        tizBox.innerHTML = m.tiz.map(z => `
+          <div class="flex items-center gap-2">
+            <span class="w-16 text-[10px] font-bold text-slate-300 shrink-0">${z.name}</span>
+            <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.max(z.pct, z.mins > 0 ? 2 : 0)}%; background:${z.color}"></div>
+            </div>
+            <span class="w-16 text-right text-[10px] text-slate-300 shrink-0">${z.mins}m (${z.pct}%)</span>
+          </div>`).join('');
+      }
+
+      // Open Modal & Fetch Intervals
+      document.getElementById('ride-modal').classList.remove('hidden');
+      const intStatus = document.getElementById('rm-int-status');
+      const intBody = document.getElementById('rm-int-tbody');
+      intStatus.textContent = '読み込み中...';
+      intBody.innerHTML = '<tr><td colspan="6" class="py-3 text-center text-slate-500">区間データを取得中...</td></tr>';
+
+      try {
+        const intervals = await fetchActivityIntervals(a.id);
+        state.selectedIntervals = intervals;
+        if (!intervals.length) {
+          intStatus.textContent = '区間なし';
+          intBody.innerHTML = '<tr><td colspan="6" class="py-3 text-center text-slate-500">インターバル区間は検出されませんでした。</td></tr>';
+        } else {
+          intStatus.textContent = `${intervals.length}区間`;
+          const ws = state.wellness.map(w => w.weight).filter(v => v != null);
+          const curW = ws.length ? ws[ws.length - 1] : 69.0;
+          intBody.innerHTML = intervals.map((iv, i) => {
+            const w = iv.average_watts ? Math.round(iv.average_watts) : null;
+            const wkg = w && curW ? (w / curW).toFixed(2) : '--';
+            return `
+              <tr>
+                <td class="py-1.5 pr-2 font-semibold text-white truncate max-w-[90px]">${iv.label || 'Set ' + (i + 1)}</td>
+                <td class="py-1.5 px-1.5 text-right">${fmtSecMin(iv.moving_time)}</td>
+                <td class="py-1.5 px-1.5 text-right font-bold text-cyan-300">${w != null ? w + 'W' : '--'}</td>
+                <td class="py-1.5 px-1.5 text-right">${wkg}</td>
+                <td class="py-1.5 px-1.5 text-right">${iv.average_heartrate ? Math.round(iv.average_heartrate) : '--'}</td>
+                <td class="py-1.5 pl-1.5 text-right">${iv.average_cadence ? Math.round(iv.average_cadence) : '--'}</td>
+              </tr>`;
+          }).join('');
+        }
+      } catch (err) {
+        intStatus.textContent = '取得不可';
+        intBody.innerHTML = `<tr><td colspan="6" class="py-3 text-center text-slate-500">${err.message}</td></tr>`;
+      }
+    }
+
+    function closeRideModal() { document.getElementById('ride-modal').classList.add('hidden'); }
+    function openPreviewModal() {
+      document.getElementById('modal-preview-text').textContent = buildGeminiBriefing();
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+    function closePreviewModal() { document.getElementById('preview-modal').classList.add('hidden'); }
+
+    // =========================================================================
+    // 9. INTERACTIONS & SETTINGS
     // =========================================================================
     function switchTab(id) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
@@ -1270,37 +1705,10 @@ Drops：7,905,973/10,000,000"></textarea>
       if (id === 'trends') renderTrendsTab();
     }
 
-    function toggleOverridePanel() {
-      state.overrideOpen = !state.overrideOpen;
-      document.getElementById('body-override').classList.toggle('hidden', !state.overrideOpen);
-      document.getElementById('chevron-override').style.transform = state.overrideOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-    }
-
-    function syncOverrideLabels() {
-      document.getElementById('ov-sleep-lbl').textContent = `${parseFloat(document.getElementById('ov-sleep').value).toFixed(1)} h`;
-      document.getElementById('ov-ready-lbl').textContent = `${document.getElementById('ov-ready').value} / 100`;
-      document.getElementById('ov-bb-lbl').textContent = `${document.getElementById('ov-bb').value} / 100`;
-      document.getElementById('ov-hrv-lbl').textContent = `${document.getElementById('ov-hrv').value} ms`;
-    }
-
-    function applyOverride() {
-      state.override = {
-        date: getTodayISO(),
-        sleepH: parseFloat(document.getElementById('ov-sleep').value),
-        readiness: parseInt(document.getElementById('ov-ready').value, 10),
-        bbMax: parseInt(document.getElementById('ov-bb').value, 10),
-        hrv: parseInt(document.getElementById('ov-hrv').value, 10)
-      };
-      localStorage.setItem(STORE_KEYS.OVERRIDE, JSON.stringify(state.override));
-      renderAll();
-      showToast('朝5秒クイック値で判定を更新しました');
-    }
-
-    function clearOverride() {
-      state.override = null;
-      localStorage.removeItem(STORE_KEYS.OVERRIDE);
-      renderAll();
-      showToast('一時入力をリセットしました');
+    function toggleStravaFilter() {
+      state.hideStrava = document.getElementById('toggle-hide-strava').checked;
+      localStorage.setItem(STORE_KEYS.HIDE_STRAVA, String(state.hideStrava));
+      renderTrendsTab();
     }
 
     function switchHaloMode(mode) {
@@ -1314,13 +1722,8 @@ Drops：7,905,973/10,000,000"></textarea>
       const h = computeHaloStats().bikes;
       return `【Canyon Halo進捗】\n①Lux (${h.lux.stage}/5) ${h.lux.progress.toLocaleString()}/${h.lux.curReq.toLocaleString()}m\n②Speedmax CFR (${h.cfr.stage}/5) ${h.cfr.progress.toLocaleString()}/${h.cfr.curReq.toLocaleString()}分\n③Aeroad 2024 (${h.aeroad.stage}/5) ${h.aeroad.progress.toLocaleString()}/${h.aeroad.curReq.toLocaleString()}km\nDrops：${state.halo.drops.toLocaleString()}/${state.halo.targetDrops.toLocaleString()}`;
     }
-
-    function copyHaloStandardLog() {
-      copyTextReliable(buildHaloStandardLog(), '定番ログ形式をコピーしました');
-    }
-    function fillHaloTemplate() {
-      document.getElementById('halo-paste-input').value = buildHaloStandardLog();
-    }
+    function copyHaloStandardLog() { copyTextReliable(buildHaloStandardLog(), '定番ログ形式をコピーしました'); }
+    function fillHaloTemplate() { document.getElementById('halo-paste-input').value = buildHaloStandardLog(); }
 
     function parseHaloLog() {
       const txt = document.getElementById('halo-paste-input').value.trim();
@@ -1362,7 +1765,7 @@ Drops：7,905,973/10,000,000"></textarea>
       state.halo = getPresetHalo();
       saveHalo();
       renderAll();
-      showToast('2026-12-14初期値へ戻しました');
+      showToast('2026-12-15初期値へ戻しました');
     }
 
     function setCiRating(group, val) {
@@ -1376,53 +1779,14 @@ Drops：7,905,973/10,000,000"></textarea>
       });
     }
 
-    function loadCheckinDate() {
+    function submitCheckin() {
       const dt = document.getElementById('ci-date').value || getTodayISO();
-      const rec = state.wellness.find(w => w.id === dt);
-      document.getElementById('ci-weight').value = rec?.weight ?? state.subjectiveLog.weight ?? '';
-      document.getElementById('ci-comments').value = rec?.comments ?? state.subjectiveLog.comments ?? '';
-      setCiRating('soreness', rec?.soreness || state.subjectiveLog.soreness || 2);
-      setCiRating('fatigue', rec?.fatigue || state.subjectiveLog.fatigue || 2);
-    }
-
-    async function submitCheckin() {
-      const dt = document.getElementById('ci-date').value || getTodayISO();
-      const wVal = parseFloat(document.getElementById('ci-weight').value);
       const comments = document.getElementById('ci-comments').value.trim();
-      const payload = { soreness: state.ciRatings.soreness, fatigue: state.ciRatings.fatigue, comments };
-      if (!isNaN(wVal) && wVal > 30) payload.weight = wVal;
-
-      state.subjectiveLog = { date: dt, ...payload };
-      localStorage.setItem(STORE_KEYS.SUBJ, JSON.stringify(state.subjectiveLog));
-
-      if (state.apiMode === 'live' && state.apiKey) {
-        const btn = document.getElementById('btn-ci-submit');
-        btn.disabled = true; btn.textContent = 'Intervals.icu へ送信中...';
-        try {
-          const res = await fetch(`https://intervals.icu/api/v1/athlete/0/wellness/${dt}`, {
-            method: 'PUT',
-            headers: { 'Authorization': getAuthHeader(), 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`送信エラー (${res.status})`);
-          applyLocalWellness(dt, payload);
-          showToast(`Intervals.icu (${dt}) へ安全に書き戻しました`);
-        } catch (err) {
-          showToast(err.message, true);
-        } finally {
-          btn.disabled = false; btn.textContent = '主観ログを保存する';
-        }
-      } else {
-        applyLocalWellness(dt, payload);
-        showToast(`${dt} の主観ログをローカル保存しました`);
-      }
-    }
-
-    function applyLocalWellness(dt, payload) {
-      let rec = state.wellness.find(w => w.id === dt);
-      if (!rec) { rec = { id: dt }; state.wellness.push(rec); state.wellness.sort((a, b) => a.id.localeCompare(b.id)); }
-      Object.assign(rec, payload);
-      renderAll();
+      const entry = { date: dt, soreness: state.ciRatings.soreness, fatigue: state.ciRatings.fatigue, comments };
+      state.subjList = [entry, ...state.subjList.filter(x => x.date !== dt)].slice(0, 30);
+      saveSubjList();
+      renderSubjTab();
+      showToast(`${dt} の主観ログを保存しました`);
     }
 
     function toggleApiKeyVis() {
@@ -1432,7 +1796,13 @@ Drops：7,905,973/10,000,000"></textarea>
 
     async function saveSettingsAndFetch() {
       state.apiKey = document.getElementById('set-api-key').value.trim();
+      state.ftp = parseInt(document.getElementById('set-ftp').value, 10) || 280;
+      state.goalWeight = parseFloat(document.getElementById('set-goal-weight').value) || 62.0;
+
       localStorage.setItem(STORE_KEYS.API_KEY, state.apiKey);
+      localStorage.setItem(STORE_KEYS.FTP, String(state.ftp));
+      localStorage.setItem(STORE_KEYS.GOAL_W, String(state.goalWeight));
+
       if (state.apiKey) {
         state.apiMode = 'live';
         localStorage.setItem(STORE_KEYS.API_MODE, 'live');
@@ -1444,7 +1814,20 @@ Drops：7,905,973/10,000,000"></textarea>
       state.apiMode = 'demo';
       localStorage.setItem(STORE_KEYS.API_MODE, 'demo');
       handleRefresh();
-      showToast('デモデータへ切り替えました');
+      showToast('デモモードへ切り替えました');
+    }
+
+    function clearLocalCache() {
+      Object.values(STORE_KEYS).forEach(k => localStorage.removeItem(k));
+      state.apiMode = 'demo';
+      state.apiKey = '';
+      state.ftp = 280;
+      state.goalWeight = 62.0;
+      state.hideStrava = true;
+      state.halo = getPresetHalo();
+      state.subjList = loadSubjList();
+      handleRefresh();
+      showToast('ローカルキャッシュを初期化しました');
     }
 
     async function handleRefresh() {
@@ -1495,24 +1878,13 @@ Drops：7,905,973/10,000,000"></textarea>
     }
 
     // =========================================================================
-    // 9. BOOTSTRAP
+    // 10. BOOTSTRAP
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const ov = JSON.parse(localStorage.getItem(STORE_KEYS.OVERRIDE) || 'null');
-        if (ov && ov.date === getTodayISO()) {
-          state.override = ov;
-          document.getElementById('ov-sleep').value = ov.sleepH;
-          document.getElementById('ov-ready').value = ov.readiness;
-          document.getElementById('ov-bb').value = ov.bbMax;
-          document.getElementById('ov-hrv').value = ov.hrv;
-        }
-      } catch (_) {}
-
-      syncOverrideLabels();
       document.getElementById('ci-date').value = getTodayISO();
+      setCiRating('soreness', 2);
+      setCiRating('fatigue', 2);
       handleRefresh();
-      loadCheckinDate();
     });
   </script>
 </body>
